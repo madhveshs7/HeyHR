@@ -169,44 +169,32 @@ def _complete_gemini_http(
 # Failover ONLY triggers when a model is unavailable (missing key, 429/RPD, timeout, 5xx, transport error).
 # Never used to re-run or overturn a security BLOCK verdict.
 _FREE_FAILOVER_MAP: dict[str, list[str]] = {
-    "groq/llama-3.1-8b-instant": [
-        "groq/openai/gpt-oss-20b",
-        "groq/openai/gpt-oss-120b",
-        "gemini/gemini-2.5-flash-lite",
-        "gemini/gemini-3.1-flash-lite",
-    ],
     "groq/qwen/qwen3.8-27b": [
         "groq/openai/gpt-oss-20b",
         "groq/openai/gpt-oss-120b",
-        "gemini/gemini-2.5-flash-lite",
         "gemini/gemini-3.1-flash-lite",
     ],
     "groq/openai/gpt-oss-20b": [
         "groq/openai/gpt-oss-120b",
-        "gemini/gemini-2.5-flash-lite",
         "gemini/gemini-3.1-flash-lite",
         "groq/qwen/qwen3.8-27b",
+    ],
+    "groq/openai/gpt-oss-safeguard-20b": [
+        "groq/openai/gpt-oss-20b",
+        "groq/openai/gpt-oss-120b",
+        "gemini/gemini-3.1-flash-lite",
     ],
     "groq/openai/gpt-oss-120b": [
         "groq/openai/gpt-oss-20b",
-        "gemini/gemini-2.5-flash-lite",
-        "gemini/gemini-3.1-flash-lite",
-        "groq/qwen/qwen3.8-27b",
-    ],
-    "gemini/gemini-2.5-flash-lite": [
-        "groq/openai/gpt-oss-20b",
-        "groq/openai/gpt-oss-120b",
         "gemini/gemini-3.1-flash-lite",
         "groq/qwen/qwen3.8-27b",
     ],
     "gemini/gemini-3.1-flash-lite": [
-        "gemini/gemini-2.5-flash-lite",
         "groq/openai/gpt-oss-20b",
         "groq/openai/gpt-oss-120b",
         "groq/qwen/qwen3.8-27b",
     ],
     "gemini/gemini-3-flash-preview": [
-        "gemini/gemini-2.5-flash-lite",
         "gemini/gemini-3.1-flash-lite",
         "groq/openai/gpt-oss-20b",
         "groq/openai/gpt-oss-120b",

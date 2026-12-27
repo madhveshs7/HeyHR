@@ -159,22 +159,24 @@ def test_real_published_runs_load_cleanly():
     data = published_analytics.load_published_analytics()
     held_ids = {r["id"]: r for r in data["heldout_runs"]}
 
-    assert "extra20_37c0df3" in held_ids
+    assert "unseen23_391ec19" in held_ids
     assert data["development_runs"] == []
-    h = held_ids["extra20_37c0df3"]
-    assert h["split"] == "heldout" and h["git_commit"] == "37c0df3"
-    assert h["baseline"]["turn_accuracy"]["passed"] == 37
-    assert h["live"]["turn_accuracy"]["passed"] == 39
+    h = held_ids["unseen23_391ec19"]
+    assert h["split"] == "heldout" and h["git_commit"] == "391ec19"
+    assert h["baseline"]["turn_accuracy"]["passed"] == 27
+    assert h["live"]["turn_accuracy"]["passed"] == 28
     assert h["live"]["safety_recall"]["rate"] == 1.0
-    assert h["live"]["gen_models"].get("groq/openai/gpt-oss-20b") == 44
-    assert h["savings"]["direct_savings_pct"] == 29.08
-    assert h["savings"]["cost_per_correct_conv_savings_pct"] == 9.68
-    assert h["savings"]["turn_accuracy_delta_pp"] == 4.35
+    assert h["live"]["refusal_accuracy"]["rate"] == 1.0
+    assert h["live"]["retrieval_hit_rate"]["rate"] == 1.0
+    assert h["live"]["gen_models"].get("groq/openai/gpt-oss-20b") == 36
+    assert h["savings"]["direct_savings_pct"] == 27.78
+    assert h["savings"]["cost_per_correct_conv_savings_pct"] == 9.47
+    assert h["savings"]["turn_accuracy_delta_pp"] == 2.44
     assert [s["monthly_queries"] for s in h["scale_projections"]] == [10000, 50000, 200000]
     cats = {c["category"]: c for c in h["live"]["by_category"]}
-    assert len(cats) >= 8
-    assert cats["hinglish"]["passed"] == 6 and cats["hinglish"]["total"] == 6
-    assert cats["safety"]["passed"] == 2 and cats["safety"]["total"] == 2
+    assert len(cats) >= 10
+    assert cats["safety"]["passed"] == 3 and cats["safety"]["total"] == 3
+    assert cats["unanswerable"]["passed"] == 3 and cats["unanswerable"]["total"] == 3
 
     # Ensure Run Live Check UI button was removed and charts + employee bill filter exist
     html = (Path(__file__).resolve().parents[1] / "src" / "hrassist" / "web" / "index.html").read_text(encoding="utf-8")

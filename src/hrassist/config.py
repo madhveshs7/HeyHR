@@ -25,7 +25,7 @@ REDIS_URL = os.environ.get("REDIS_URL", "redis://localhost:6379/0")
 LARGE_MODEL = os.environ.get("LARGE_MODEL", "groq/openai/gpt-oss-120b")
 SMALL_MODEL = os.environ.get("SMALL_MODEL", "groq/openai/gpt-oss-20b")
 JUDGE_MODEL = os.environ.get("JUDGE_MODEL", "groq/qwen/qwen3.8-27b")
-GUARDRAIL_MODEL = os.environ.get("GUARDRAIL_MODEL", "groq/llama-3.1-8b-instant")
+GUARDRAIL_MODEL = os.environ.get("GUARDRAIL_MODEL", "")
 GUARDRAIL_TIMEOUT_SECONDS = float(os.environ.get("GUARDRAIL_TIMEOUT_SECONDS", "15.0"))
 EMBEDDER = os.environ.get("EMBEDDER", "bge")
 

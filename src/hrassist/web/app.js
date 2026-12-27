@@ -3007,9 +3007,9 @@ function _buildParetoFrontierSvg(b, l, sav) {
       <text x="${padL + 6}" y="${padT + 14}" fill="var(--emerald)" font-size="9.5" font-weight="600">↖ Optimal Frontier (Higher Accuracy, Lower Cost)</text>
       <line x1="${bx.toFixed(1)}" y1="${by.toFixed(1)}" x2="${(lx + (bx > lx ? 10 : -10)).toFixed(1)}" y2="${(ly + (by > ly ? 8 : -8)).toFixed(1)}" stroke="var(--emerald)" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#paretoArrow)" />
       <circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="7" fill="var(--color-info)" stroke="var(--surface)" stroke-width="2" />
-      <text x="${(bx - 10).toFixed(1)}" y="${(by + 19).toFixed(1)}" text-anchor="middle" fill="var(--text-secondary)" font-size="10" font-weight="600">Baseline 120b (${bAcc.toFixed(1)}% · ₹${bCost.toFixed(4)})</text>
+      <text x="${Math.min(W - padR - 86, Math.max(padL + 86, bx - 10)).toFixed(1)}" y="${(by + 19).toFixed(1)}" text-anchor="middle" fill="var(--text-secondary)" font-size="10" font-weight="600">Baseline 120b (${bAcc.toFixed(1)}% · ₹${bCost.toFixed(4)})</text>
       <circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="8" fill="var(--color-accent)" stroke="var(--surface)" stroke-width="2" />
-      <text x="${Math.max(padL + 95, lx + 12).toFixed(1)}" y="${(ly - 12).toFixed(1)}" text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="700">Live 20b (${lAcc.toFixed(1)}% · ₹${lCost.toFixed(4)})</text>
+      <text x="${Math.min(W - padR - 86, Math.max(padL + 95, lx + 12)).toFixed(1)}" y="${(ly - 12).toFixed(1)}" text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="700">Live 20b (${lAcc.toFixed(1)}% · ₹${lCost.toFixed(4)})</text>
       <text x="${(padL + plotW / 2).toFixed(1)}" y="${H - 6}" text-anchor="middle" fill="var(--emerald)" font-size="10" font-family="var(--mono)" font-weight="600">${Number(deltaAcc) >= 0 ? "+" : ""}${deltaAcc} pp accuracy · -${savPct}% direct API cost${escapeHtml(cpcSav)}</text>
     </svg>`;
 }

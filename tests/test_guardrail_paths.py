@@ -386,9 +386,9 @@ def test_free_failover_only_on_unavailability_never_overturns_block(monkeypatch)
     with patch("hrassist.llm._complete_once", side_effect=_groq_down_gemini_ok):
         res_fo = guardrails.screen("What is the hotel cap for L3 in Mumbai?")
     assert res_fo.allowed is True
-    assert res_fo.model == "gemini/gemini-2.5-flash-lite"
+    assert res_fo.model == "gemini/gemini-3.1-flash-lite"
     assert seen_models_fo[0] == "groq/qwen/qwen3.8-27b"
-    assert seen_models_fo[-1] == "gemini/gemini-2.5-flash-lite"
+    assert seen_models_fo[-1] == "gemini/gemini-3.1-flash-lite"
 
     # 3. Primary unavailable, second free model returns BLOCK -> stops immediately on that BLOCK!
     seen_models_fo_blk: list[str] = []

@@ -1,0 +1,171 @@
+{
+  "n_queries": 10000,
+  "seed": 42,
+  "zipf_alpha": 1.25,
+  "pool_size": 56,
+  "price_date": "2026-12-07",
+  "usd_inr": 85.0,
+  "infra_monthly_inr": 3000.0,
+  "includes_local_compute": true,
+  "calibration_from_unseen23": {
+    "screen_in_avg": 1154,
+    "screen_out_avg": 29,
+    "base_out_avg": 102,
+    "opt_out_avg": 80,
+    "embed_in_avg": 18
+  },
+  "results": {
+    "baseline-v1": {
+      "queries": 10000,
+      "sim_wall_seconds": 57.03,
+      "tiers": {
+        "tier0": 0,
+        "tier1": 0,
+        "tier2": 0,
+        "tier3": 10000
+      },
+      "zero_llm_gen_pct": 0.0,
+      "cache_hits": 0,
+      "tokens": {
+        "in_total": 20222366,
+        "out_total": 1310000
+      },
+      "cost_10k_inr": {
+        "guard_in_total": 81.9213,
+        "llm_gen_total": 160.9194,
+        "embed_total": 2.295,
+        "direct_variable_total": 245.1357,
+        "local_cpu_memo": 0.0218,
+        "fixed_infra_total": 3000.0,
+        "amortized_ingest_total": 0.00748,
+        "all_in_total": 3245.1432
+      },
+      "per_query_inr": {
+        "direct_variable": 0.024514,
+        "all_in_at_10k_mo": 0.324514
+      }
+    },
+    "opt-norules-small": {
+      "queries": 10000,
+      "sim_wall_seconds": 98.23,
+      "tiers": {
+        "tier0": 0,
+        "tier1": 0,
+        "tier2": 10000,
+        "tier3": 0
+      },
+      "zero_llm_gen_pct": 0.0,
+      "cache_hits": 0,
+      "tokens": {
+        "in_total": 23357203,
+        "out_total": 1090000
+      },
+      "cost_10k_inr": {
+        "guard_in_total": 81.9213,
+        "llm_gen_total": 94.8927,
+        "embed_total": 2.295,
+        "direct_variable_total": 179.109,
+        "local_cpu_memo": 0.02,
+        "fixed_infra_total": 3000.0,
+        "amortized_ingest_total": 0.00748,
+        "all_in_total": 3179.1164
+      },
+      "per_query_inr": {
+        "direct_variable": 0.017911,
+        "all_in_at_10k_mo": 0.317912
+      }
+    },
+    "opt-7-final": {
+      "queries": 10000,
+      "sim_wall_seconds": 84.61,
+      "tiers": {
+        "tier0": 3379,
+        "tier1": 756,
+        "tier2": 5865,
+        "tier3": 0
+      },
+      "zero_llm_gen_pct": 41.35,
+      "cache_hits": 756,
+      "tokens": {
+        "in_total": 18643507,
+        "out_total": 759200
+      },
+      "cost_10k_inr": {
+        "guard_in_total": 81.9213,
+        "llm_gen_total": 56.3839,
+        "embed_total": 1.346,
+        "direct_variable_total": 139.6512,
+        "local_cpu_memo": 0.0137,
+        "fixed_infra_total": 3000.0,
+        "amortized_ingest_total": 0.00748,
+        "all_in_total": 3139.6587
+      },
+      "per_query_inr": {
+        "direct_variable": 0.013965,
+        "all_in_at_10k_mo": 0.313966
+      }
+    }
+  },
+  "comparisons_vs_baseline": {
+    "opt-norules-small": {
+      "direct_savings_inr": 66.0267,
+      "direct_savings_pct": 26.93,
+      "gen_plus_embed_savings_pct": 40.45,
+      "all_in_10k_savings_inr": 66.0268,
+      "all_in_10k_savings_pct": 2.03,
+      "scale_projections": [
+        {
+          "monthly_queries": 10000,
+          "baseline_all_in_inr": 3245.15,
+          "opt_all_in_inr": 3179.12,
+          "all_in_savings_inr": 66.03,
+          "all_in_savings_pct": 2.03
+        },
+        {
+          "monthly_queries": 50000,
+          "baseline_all_in_inr": 4225.74,
+          "opt_all_in_inr": 3895.59,
+          "all_in_savings_inr": 330.15,
+          "all_in_savings_pct": 7.81
+        },
+        {
+          "monthly_queries": 200000,
+          "baseline_all_in_inr": 7902.95,
+          "opt_all_in_inr": 6582.35,
+          "all_in_savings_inr": 1320.6,
+          "all_in_savings_pct": 16.71
+        }
+      ]
+    },
+    "opt-7-final": {
+      "direct_savings_inr": 105.4845,
+      "direct_savings_pct": 43.03,
+      "gen_plus_embed_savings_pct": 64.63,
+      "all_in_10k_savings_inr": 105.4845,
+      "all_in_10k_savings_pct": 3.25,
+      "scale_projections": [
+        {
+          "monthly_queries": 10000,
+          "baseline_all_in_inr": 3245.15,
+          "opt_all_in_inr": 3139.66,
+          "all_in_savings_inr": 105.49,
+          "all_in_savings_pct": 3.25
+        },
+        {
+          "monthly_queries": 50000,
+          "baseline_all_in_inr": 4225.74,
+          "opt_all_in_inr": 3698.29,
+          "all_in_savings_inr": 527.45,
+          "all_in_savings_pct": 12.48
+        },
+        {
+          "monthly_queries": 200000,
+          "baseline_all_in_inr": 7902.95,
+          "opt_all_in_inr": 5793.15,
+          "all_in_savings_inr": 2109.8,
+          "all_in_savings_pct": 26.7
+        }
+      ]
+    }
+  }
+}
