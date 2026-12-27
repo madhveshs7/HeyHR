@@ -56,8 +56,7 @@ def test_isolated_compose_never_collides_with_default_compose():
     assert set(default_cfg["volumes"].keys()).isdisjoint(set(iso_cfg["volumes"].keys()))
     # Matches the full 5-container stack (postgres, redis, n8n, grafana, langfuse)
     assert set(iso_cfg["services"].keys()) == {"postgres", "redis", "n8n", "grafana", "langfuse"}
-    pg_vols = str(iso_cfg["services"]["postgres"]["volumes"])
-    assert "./infra/isolated-db:/docker-entrypoint-initdb.d:ro" in pg_vols
+    assert "heyhr_pgdata:/var/lib/postgresql/data" in str(iso_cfg["services"]["postgres"]["volumes"])
     assert (ROOT / "infra" / "isolated-db" / "00_create_dbs.sql").exists()
 
 

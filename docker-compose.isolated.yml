@@ -5,8 +5,8 @@
 #   - n8n      (n8nio/n8n)               -> http://localhost:5678
 #   - langfuse (langfuse/langfuse:2)     -> http://localhost:3001  (admin@example.com / admin12345)
 #
-# Uses its own Compose project (`name: heyhr`) and dedicated volumes so it NEVER fuses
-# with any existing databases or volumes.
+# Uses its own Compose project (`name: heyhr`) and pure Docker-managed named volumes
+# so it NEVER fuses with existing databases and avoids Windows host directory-sharing blocks.
 #
 # Start all 5 containers:
 #   docker compose -f docker-compose.isolated.yml up -d
@@ -23,7 +23,6 @@ services:
     ports: ["5432:5432"]
     volumes:
       - heyhr_pgdata:/var/lib/postgresql/data
-      - ./infra/isolated-db:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U hr -d hr"]
       interval: 5s
@@ -42,7 +41,6 @@ services:
       N8N_SECURE_COOKIE: "false"
     volumes:
       - heyhr_n8ndata:/home/node/.n8n
-      - ./n8n:/workflows:ro
 
   grafana:
     image: grafana/grafana
@@ -51,8 +49,6 @@ services:
       GF_SECURITY_ADMIN_PASSWORD: hr
     volumes:
       - heyhr_grafanadata:/var/lib/grafana
-      - ./infra/grafana/provisioning:/etc/grafana/provisioning:ro
-      - ./infra/grafana/dashboards:/var/lib/grafana/dashboards:ro
     depends_on:
       postgres:
         condition: service_healthy
