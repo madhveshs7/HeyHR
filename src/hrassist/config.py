@@ -22,10 +22,10 @@ if os.environ.get("NVIDIA_API_KEY") and not os.environ.get("NVIDIA_NIM_API_KEY")
 DATABASE_URL = os.environ.get("DATABASE_URL", "postgresql://hr:hr@localhost:5432/hr")
 REDIS_URL = os.environ.get("REDIS_URL", "redis://localhost:6379/0")
 
-LARGE_MODEL = os.environ.get("LARGE_MODEL", "groq/openai/gpt-oss-120b")
+LARGE_MODEL = os.environ.get("LARGE_MODEL", "gemini/gemini-3-flash-preview")
 SMALL_MODEL = os.environ.get("SMALL_MODEL", "groq/openai/gpt-oss-20b")
-JUDGE_MODEL = os.environ.get("JUDGE_MODEL", "groq/qwen/qwen3.8-27b")
-GUARDRAIL_MODEL = os.environ.get("GUARDRAIL_MODEL", "")
+JUDGE_MODEL = os.environ.get("JUDGE_MODEL", "gemini/gemini-3.1-flash-lite")
+GUARDRAIL_MODEL = os.environ.get("GUARDRAIL_MODEL", "gemini/gemma-4-26b-a4b-it")
 GUARDRAIL_TIMEOUT_SECONDS = float(os.environ.get("GUARDRAIL_TIMEOUT_SECONDS", "15.0"))
 EMBEDDER = os.environ.get("EMBEDDER", "bge")
 
@@ -37,14 +37,13 @@ def price_table() -> dict:
 
 def resolve_model(role: str) -> str:
     if role == "large":
-        return LARGE_MODEL
+        return (os.environ.get("LARGE_MODEL") or "").strip() or "gemini/gemini-3-flash-preview"
     if role == "small":
-        return SMALL_MODEL
+        return (os.environ.get("SMALL_MODEL") or "").strip() or "groq/openai/gpt-oss-20b"
     if role == "judge":
-        return JUDGE_MODEL
+        return (os.environ.get("JUDGE_MODEL") or "").strip() or "gemini/gemini-3.1-flash-lite"
     if role == "guardrail":
-        override = (os.environ.get("GUARDRAIL_MODEL") or GUARDRAIL_MODEL or "").strip()
-        return override or SMALL_MODEL
+        return (os.environ.get("GUARDRAIL_MODEL") or "").strip() or "gemini/gemma-4-26b-a4b-it"
     raise ValueError(f"Unknown model role: {role}")
 
 

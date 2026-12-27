@@ -52,6 +52,29 @@ DEFAULT_TIER2_CANONICAL = (
     "Nagpur", "Surat", "Coimbatore", "Visakhapatnam", "Vadodara",
     "Mysuru", "Mangaluru",
 )
+# Domestic Indian cities/towns outside Metro & Tier-2 lists default to "other" tier (Clause 1.2),
+# while ALWAYS yielding if an active policy edit promotes a city into Metro or Tier-2.
+DEFAULT_OTHER_INDIAN_CANONICAL = (
+    "Nashik", "Aurangabad", "Solapur", "Kolhapur", "Amravati",
+    "Jodhpur", "Udaipur", "Kota", "Ajmer", "Bikaner",
+    "Varanasi", "Kanpur", "Agra", "Prayagraj", "Meerut", "Ghaziabad", "Noida",
+    "Faridabad", "Gurugram", "Amritsar", "Ludhiana", "Jalandhar",
+    "Madurai", "Tiruchirappalli", "Salem", "Erode", "Vellore",
+    "Hubballi", "Belagavi", "Davangere", "Warangal", "Guntur", "Vijayawada", "Nellore", "Tirupati",
+    "Raipur", "Bilaspur", "Ranchi", "Jamshedpur", "Dhanbad",
+    "Dehradun", "Haridwar", "Shimla", "Guwahati", "Shillong", "Siliguri", "Durgapur", "Asansol",
+    "Rajkot", "Jamnagar", "Bhavnagar", "Jabalpur", "Gwalior", "Ujjain",
+    "Goa", "Panaji", "Puducherry", "Srinagar", "Jammu", "Leh", "Gangtok", "Agartala", "Imphal",
+)
+OTHER_INDIAN_ALIASES: dict[str, tuple[str, ...]] = {
+    "Prayagraj": ("prayagraj", "allahabad"),
+    "Gurugram": ("gurugram", "gurgaon"),
+    "Tiruchirappalli": ("tiruchirappalli", "trichy"),
+    "Hubballi": ("hubballi", "hubli"),
+    "Belagavi": ("belagavi", "belgaum"),
+    "Puducherry": ("puducherry", "pondicherry"),
+    "Nashik": ("nashik", "nasik"),
+}
 
 # Backwards-compatible exports reflecting default reimbursement v1.0 tiers
 METRO_CITIES: dict[str, str] = {
@@ -484,6 +507,9 @@ def _load_city_catalog_cached(domain: str, version: str, mtime: float | None) ->
         _register(c, "metro")
     for c in tier2_canonicals:
         _register(c, "tier2")
+    for c in DEFAULT_OTHER_INDIAN_CANONICAL:
+        for a in OTHER_INDIAN_ALIASES.get(c, (c.lower(),)):
+            alias_to_entry.setdefault(a, (c, "other"))
 
     return {
         "clause": city_clause,
@@ -611,7 +637,7 @@ _NON_PLACE_WORDS = frozenset({
     "limit", "limits", "policy", "reimbursement", "reimbursed", "claim", "claims",
     "expense", "expenses", "approval", "approvals", "possible", "allowed", "okay", "ok",
     "rs", "inr", "rupees", "l1", "l2", "l3", "l4", "l5", "followed", "there", "here",
-    "instead", "actually", "sorry", "meant", "forget", "change", "changed", "switch",
+    "instead", "actually", "sorry", "meant", "mistake", "bad", "wrong", "correction", "typo", "forget", "change", "changed", "switch",
     "replace", "now", "becomes", "become", "cost", "costs", "rather", "better", "maybe",
     "wait", "oops", "well", "still", "even", "plus", "minus", "less", "fewer", "longer",
     "shorter", "work", "working", "leave", "sick", "casual", "earned", "gift", "client",
@@ -947,6 +973,10 @@ def extract_slots_regex(message: str, prev: SessionState) -> tuple[SessionState,
         if not segments and not is_grade_only:
             data["itinerary"] = []
             data["consecutive_stays"] = None
+            unres = _extract_unresolved_place(message)
+            if unres:
+                data["city_tier"] = None
+                data["city_name"] = unres
         if prev.category in ("approval", "deadline", "advance") and not amt_m and not re.search(r"\b\d+\s*days?\b", low):
             data["category"] = None
             data["last_topic"] = None

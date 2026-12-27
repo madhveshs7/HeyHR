@@ -1439,16 +1439,23 @@ def compute_verified_figures(
             r"|\b(?:balance|bachi|remaining|left)\s*(?:is|of|hai)?\s*(\d{1,3})\b",
             low,
         )
-        if m_d and "encash" in (low + " " + recent_domain_context_blob(recent_turns, "leave")):
-            d_val = int(m_d.group(1) or m_d.group(2))
-            above_thresh = max(0, d_val - lr.encashment.min_balance_threshold_days)
-            elig = min(above_thresh, lr.encashment.max_encash_days_per_year)
+        if "encash" in (low + " " + recent_domain_context_blob(recent_turns, "leave")):
             lines.append(
-                f"Encashment calculation for {d_val} earned leave days: "
-                f"{d_val} - {lr.encashment.min_balance_threshold_days} = {above_thresh} days above threshold, "
-                f"capped at {lr.encashment.max_encash_days_per_year} days/yr -> eligible = {elig} days "
-                f"(Clause {lr.encashment.source_clause})"
+                f"Leave encashment eligibility (Clause {lr.encashment.source_clause}): "
+                f"Only earned leave balances above {lr.encashment.min_balance_threshold_days} days at year-end may be encashed "
+                f"(max {lr.encashment.max_encash_days_per_year} days/yr); casual and sick leave cannot be encashed "
+                f"(always cite Clause {lr.encashment.source_clause} alongside Clauses {lr.casual.source_clause}, {lr.sick.source_clause})."
             )
+            if m_d:
+                d_val = int(m_d.group(1) or m_d.group(2))
+                above_thresh = max(0, d_val - lr.encashment.min_balance_threshold_days)
+                elig = min(above_thresh, lr.encashment.max_encash_days_per_year)
+                lines.append(
+                    f"Encashment calculation for {d_val} earned leave days: "
+                    f"{d_val} - {lr.encashment.min_balance_threshold_days} = {above_thresh} days above threshold, "
+                    f"capped at {lr.encashment.max_encash_days_per_year} days/yr -> eligible = {elig} days "
+                    f"(Clause {lr.encashment.source_clause})"
+                )
 
     elif dom == "relocation" and chunks:
         blob = " ".join(c.get("text", "") for c in chunks)

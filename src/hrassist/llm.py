@@ -128,21 +128,32 @@ def _complete_gemini_http(
     user: str,
     max_tokens: int,
     temperature: float,
+    reasoning_effort: str | None = None,
     timeout: float = 45.0,
 ) -> tuple[str, int, int]:
-    """Direct HTTP call to Google AI Studio (free tier) when litellm is not installed."""
+    """Direct HTTP call to Google AI Studio (supports Gemini 3 & Gemma 4 thinking parts/config)."""
     api_key = (os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY") or "").strip()
     if not api_key:
         raise RuntimeError("GEMINI_API_KEY is not configured in environment variables.")
     gem_model = model.split("/", 1)[1] if model.startswith("gemini/") else model
+    gem_low = gem_model.lower()
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{gem_model}:generateContent"
+
+    is_thinking_family = gem_low.startswith(("gemini-3", "gemma-4"))
+    effective_max = max(max_tokens, 256) if is_thinking_family else max_tokens
+    gen_cfg: dict = {
+        "temperature": temperature,
+        "maxOutputTokens": effective_max,
+    }
+    # For Gemini 3 & Gemma 4 reasoning models, keep thinking minimal on short/guardrail calls
+    # so thought tokens never exhaust maxOutputTokens or leak empty output.
+    if is_thinking_family and (reasoning_effort == "low" or max_tokens <= 300):
+        gen_cfg["thinkingConfig"] = {"thinkingLevel": "MINIMAL"}
+
     body: dict = {
         "systemInstruction": {"parts": [{"text": system}]},
         "contents": [{"role": "user", "parts": [{"text": user}]}],
-        "generationConfig": {
-            "temperature": temperature,
-            "maxOutputTokens": max_tokens,
-        },
+        "generationConfig": gen_cfg,
     }
     resp = httpx.post(
         url,
@@ -151,16 +162,31 @@ def _complete_gemini_http(
         json=body,
         timeout=timeout,
     )
+    # Graceful retry if a specific Gemini/Gemma endpoint rejects thinkingConfig with HTTP 400
+    if resp.status_code == 400 and "thinkingConfig" in gen_cfg:
+        gen_cfg.pop("thinkingConfig", None)
+        gen_cfg["maxOutputTokens"] = max(effective_max, 768)
+        resp = httpx.post(
+            url,
+            params={"key": api_key},
+            headers={"Content-Type": "application/json"},
+            json=body,
+            timeout=timeout,
+        )
     if resp.status_code == 429:
         raise RuntimeError("RATE_LIMIT_429")
     resp.raise_for_status()
     data = resp.json()
     cands = data.get("candidates") or []
     parts = ((cands[0].get("content") or {}).get("parts") or []) if cands else []
-    text = "".join(str(p.get("text") or "") for p in parts).strip()
+    # Filter out internal reasoning parts (`thought: true`) so chain-of-thought never leaks into output/JSON
+    non_thought = [str(p.get("text") or "") for p in parts if not p.get("thought")]
+    text = "".join(non_thought).strip()
     meta = data.get("usageMetadata") or {}
     in_tok = int(meta.get("promptTokenCount") or (config.count_tokens(system) + config.count_tokens(user)))
-    out_tok = int(meta.get("candidatesTokenCount") or config.count_tokens(text))
+    cand_tok = int(meta.get("candidatesTokenCount") or 0)
+    thought_tok = int(meta.get("thoughtsTokenCount") or 0)
+    out_tok = (cand_tok + thought_tok) if (cand_tok + thought_tok) > 0 else config.count_tokens(text)
     return text, in_tok, out_tok
 
 
@@ -169,36 +195,40 @@ def _complete_gemini_http(
 # Failover ONLY triggers when a model is unavailable (missing key, 429/RPD, timeout, 5xx, transport error).
 # Never used to re-run or overturn a security BLOCK verdict.
 _FREE_FAILOVER_MAP: dict[str, list[str]] = {
+    "gemini/gemma-4-26b-a4b-it": [
+        "gemini/gemini-3.1-flash-lite",
+        "groq/openai/gpt-oss-20b",
+        "groq/openai/gpt-oss-120b",
+    ],
     "groq/qwen/qwen3.8-27b": [
         "groq/openai/gpt-oss-20b",
         "groq/openai/gpt-oss-120b",
         "gemini/gemini-3.1-flash-lite",
     ],
     "groq/openai/gpt-oss-20b": [
-        "groq/openai/gpt-oss-120b",
         "gemini/gemini-3.1-flash-lite",
+        "groq/openai/gpt-oss-120b",
         "groq/qwen/qwen3.8-27b",
     ],
     "groq/openai/gpt-oss-safeguard-20b": [
+        "gemini/gemini-3.1-flash-lite",
         "groq/openai/gpt-oss-20b",
         "groq/openai/gpt-oss-120b",
-        "gemini/gemini-3.1-flash-lite",
     ],
     "groq/openai/gpt-oss-120b": [
+        "gemini/gemini-3-flash-preview",
         "groq/openai/gpt-oss-20b",
         "gemini/gemini-3.1-flash-lite",
-        "groq/qwen/qwen3.8-27b",
     ],
     "gemini/gemini-3.1-flash-lite": [
+        "gemini/gemma-4-26b-a4b-it",
         "groq/openai/gpt-oss-20b",
         "groq/openai/gpt-oss-120b",
-        "groq/qwen/qwen3.8-27b",
     ],
     "gemini/gemini-3-flash-preview": [
         "gemini/gemini-3.1-flash-lite",
-        "groq/openai/gpt-oss-20b",
         "groq/openai/gpt-oss-120b",
-        "groq/qwen/qwen3.8-27b",
+        "groq/openai/gpt-oss-20b",
     ],
 }
 
@@ -239,7 +269,11 @@ def _complete_once(
     if not config.has_provider_api_key(model):
         raise RuntimeError(f"API key is not configured for model '{model}'.")
     eff = reasoning_effort
-    if "gpt-oss" in (model or "").lower():
+    m_low = (model or "").lower()
+    if "gpt-oss" in m_low:
+        if eff is None:
+            eff = "low"
+    elif "gemini-3" in m_low or "gemma-4" in m_low:
         if eff is None:
             eff = "low"
     else:
@@ -255,7 +289,7 @@ def _complete_once(
                 {"role": "user", "content": user},
             ],
         }
-        if eff is not None:
+        if eff is not None and "gpt-oss" in m_low:
             kwargs["reasoning_effort"] = eff
         resp = litellm.completion(**kwargs)
         text = (resp.choices[0].message.content or "").strip()
@@ -263,9 +297,15 @@ def _complete_once(
         in_tok = int(getattr(usage, "prompt_tokens", 0) or (config.count_tokens(system) + config.count_tokens(user)))
         out_tok = int(getattr(usage, "completion_tokens", 0) or config.count_tokens(text))
         return text, in_tok, out_tok
-    if (model or "").strip().lower().startswith("gemini/"):
+    if m_low.strip().startswith("gemini/"):
         return _complete_gemini_http(
-            model, system, user, max_tokens=max_tokens, temperature=temperature, timeout=timeout
+            model,
+            system,
+            user,
+            max_tokens=max_tokens,
+            temperature=temperature,
+            reasoning_effort=eff,
+            timeout=timeout,
         )
     return _complete_groq_http(
         model, system, user, max_tokens=max_tokens, temperature=temperature, reasoning_effort=eff, timeout=timeout
