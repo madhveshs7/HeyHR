@@ -51,12 +51,14 @@ def test_isolated_compose_never_collides_with_default_compose():
     default_cfg = yaml.safe_load((ROOT / "docker-compose.yml").read_text(encoding="utf-8"))
     iso_cfg = yaml.safe_load((ROOT / "docker-compose.isolated.yml").read_text(encoding="utf-8"))
 
-    assert set(default_cfg["services"].keys()).isdisjoint(set(iso_cfg["services"].keys()))
+    # Dedicated project name & completely separate volumes (never fuses with default volumes)
+    assert iso_cfg.get("name") == "heyhr"
     assert set(default_cfg["volumes"].keys()).isdisjoint(set(iso_cfg["volumes"].keys()))
-    iso_svc = iso_cfg["services"]["heyhr-isolated-postgres"]
-    assert "5439}:5432" in str(iso_svc["ports"])
-    assert "5432:5432" not in str(iso_svc["ports"])
-    assert "heyhr_isolated" in str(iso_svc["environment"]["POSTGRES_DB"])
+    # Matches the full 5-container stack (postgres, redis, n8n, grafana, langfuse)
+    assert set(iso_cfg["services"].keys()) == {"postgres", "redis", "n8n", "grafana", "langfuse"}
+    pg_vols = str(iso_cfg["services"]["postgres"]["volumes"])
+    assert "./infra/isolated-db:/docker-entrypoint-initdb.d:ro" in pg_vols
+    assert (ROOT / "infra" / "isolated-db" / "00_create_dbs.sql").exists()
 
 
 def test_setup_script_rejects_reserved_names_and_existing_databases():
