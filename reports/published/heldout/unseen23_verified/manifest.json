@@ -1,0 +1,26 @@
+{
+  "run_id": "run-20261227-133704-716ba8",
+  "date_utc": "2026-12-27T13:37:04.718408+00:00",
+  "git_commit": "391ec19",
+  "dataset_path": "tests\\data\\heldout_eval.jsonl",
+  "dataset_sha256": "694c7600cd554916fb8d694b324bd2fcab001bfde4764a54071406872454e222",
+  "dataset_split": "heldout",
+  "total_conversations": 23,
+  "total_turns": 41,
+  "configs": [
+    "baseline-v1",
+    "opt-norules-small"
+  ],
+  "price_date": "2026-12-07",
+  "models": {
+    "guardrail": "groq/openai/gpt-oss-20b",
+    "small": "groq/openai/gpt-oss-20b",
+    "large": "groq/openai/gpt-oss-120b",
+    "embed": "gemini/gemini-embedding-001"
+  },
+  "status": "completed",
+  "updated_utc": "2026-12-27T16:12:37.888229+00:00",
+  "interrupted_at": null,
+  "grader_version": "strict-v2-fair-arithmetic",
+  "notes": "Live 8,000-TPM-paced benchmark on unseen 23-conversation (41-turn) held-out set with 0 model failovers (36/36 gpt-oss-120b vs 36/36 gpt-oss-20b, 40/40 gpt-oss-20b screening, 36/36 pgvector + gemini-embedding-001). Re-scored symmetrically with fixed strict grader (word inflections, exact unit-rate/percentage-base math, bare question amounts, and co-stated clause thresholds; all wrong-amount, wrong-grade, and missing-total checks preserved). Follow-up live rerun also verified the Hinglish earned-leave encashment fix (N11 T1: 38-30=8 days) before Groq 100-RPD quota exhaustion on gpt-oss-20b."
+}

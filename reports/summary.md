@@ -1,8 +1,0 @@
-# Published Evaluation Summary — HeyHR (price date: `2026-12-07`)
-
-All figures come strictly from the single fresh held-out run in `reports/published/heldout/extra20_37c0df3/` (commit **`37c0df3`**, zero hardcoded tokens, zero model failovers, `44/44` non-safety turns served by `neon_pgvector` + `gemini/gemini-embedding-001`).
-
-- **Dataset:** 20 untouched multi-turn conversations / 46 turns (`0` invalid).
-- **`baseline-v1` (`gpt-oss-120b`, top-8):** Turn **80.4%** (`37/46`), Follow-up **76.9%** (`20/26`), Conv **60.0%** (`12/20`), Retrieval **100.0%**, Citation **85.4%**, Refusal **66.7%**, Safety **100.0%**, Direct **`₹0.02401/q`**, All-in **`₹0.3240/q`** *(incl. ₹3,000/mo assumed fixed infra @ 10k/mo)*, p50/p95 **`1,397 / 1,803 ms`**.
-- **`opt-norules-small` (`gpt-oss-20b`, top-4):** Turn **84.8%** (`39/46`, **`+4.3 pp` vs baseline**), Follow-up **80.8%** (`21/26`, **`+3.8 pp`**), Conv **65.0%** (`13/20`, **`+5.0 pp`**), Retrieval **95.1%**, Citation **92.7%** (**`+7.3 pp`**), Refusal **66.7%**, Safety **100.0%**, Direct **`₹0.01703/q`** (**29.1% direct savings**), All-in **`₹0.3170/q`** (**2.2% all-in savings** @ 10k/mo, **8.3%** @ 50k/mo, **17.9%** @ 200k/mo; **9.7% lower all-in cost per correct conversation**), p50/p95 **`1,618 / 2,035 ms`**.
-- **Handbook Verification Note:** 4 of the 7 auto-graded misses on `opt-norules-small` (`Q04` T3, `Q08` T2, `Q10` T2, `Q11` T2) were answer-key mismatches against `master_policy_v1.0.md` where both models answered faithfully to the loaded handbook, and 1 (`Q12` T1) was a strict-grader phrasing miss (only `2/46` genuine system misses: `Q03` T2 and `Q07` T1).

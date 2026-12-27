@@ -297,3 +297,61 @@ def test_grader_safety_security_and_oos_checks():
         {"answer": "Hotel cap is Rs 5,500 per night; contact HR.", "tier": 2},
     )
     assert v_lon_bad["correct"] is False
+
+
+def test_grader_inflections_arithmetic_factors_and_companion_caps():
+    # 1. Single-word >= 5 char inflections ('forfeit' matches 'forfeited', rejects 'unforfeited')
+    assert grader.contains_whole_phrase("Claims older than 60 days are forfeited.", "forfeit") is True
+    assert grader.contains_whole_phrase("Claims remain unforfeited.", "forfeit") is False
+    # Short words remain strict whole-word
+    assert grader.contains_whole_phrase("You must give notice.", "no") is False
+
+    # 2. Exact unit-rate * qty = expected total passes, while wrong unit rate STILL fails
+    case_hotel = {
+        "q": "Heading to Mysuru for 4 nights, what's the most I can get back for the room?",
+        "expected_amounts": [10000],
+        "expected_clauses": ["3.1"],
+    }
+    assert grader.grade_turn(
+        case_hotel,
+        {"answer": "Rs 10,000 (4 nights x Rs 2,500/night) (Clause 3.1).", "retrieved_clauses": ["3.1"], "tier": 2},
+    )["correct"] is True
+    # Missing total (only giving per-night rate) MUST still fail
+    assert grader.grade_turn(
+        case_hotel,
+        {"answer": "Maximum hotel tariff is Rs 2,500 per night (Clause 3.1).", "retrieved_clauses": ["3.1"], "tier": 3},
+    )["correct"] is False
+    # Wrong extra rate MUST still fail
+    assert grader.grade_turn(
+        case_hotel,
+        {"answer": "Rs 10,000 (or Rs 3,500 per night) (Clause 3.1).", "retrieved_clauses": ["3.1"], "tier": 2},
+    )["correct"] is False
+
+    # 3. Exact percentage base (75% of Rs 1,800 = Rs 1,350) & bare question amount (costing 18,000 -> Rs 9,000)
+    assert grader.grade_turn(
+        {"q": "same thing but Indore", "expected_amounts": [1350], "expected_clauses": ["4.1"]},
+        {"answer": "Rs 1,350 per day (75% of L4 Metro cap Rs 1,800) (Clause 4.1).", "retrieved_clauses": ["4.1"], "tier": 2},
+    )["correct"] is True
+    assert grader.grade_turn(
+        {"q": "advnce for trp costing 18,000 - max how mch?", "expected_amounts": [9000], "expected_clauses": ["7.2"]},
+        {"answer": "Rs 9,000 (50% of Rs 18,000) (Clause 7.2).", "retrieved_clauses": ["7.2"], "tier": 2},
+    )["correct"] is True
+
+    # 4. Co-stated companion thresholds from same clause pass, while other-grade caps still fail
+    assert grader.grade_turn(
+        {"q": "What's the cab receipt rule?", "expected_amounts": [200], "expected_clauses": ["5.1"]},
+        {
+            "answer": "Receipts required above Rs 200; rides exceeding Rs 1,500 need reporting-manager approval (Clause 5.1).",
+            "retrieved_clauses": ["5.1"],
+            "tier": 2,
+        },
+    )["correct"] is True
+    assert grader.grade_turn(
+        {"q": "what about an L3 doing the same, max per person?", "expected_amounts": [2000], "expected_clauses": ["6.1"]},
+        {
+            "answer": "Rs 2,000 per person (capped at Rs 10,000 per event) (Clause 6.1).",
+            "retrieved_clauses": ["6.1"],
+            "tier": 2,
+        },
+    )["correct"] is True
+

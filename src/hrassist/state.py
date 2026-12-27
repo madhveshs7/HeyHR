@@ -66,7 +66,7 @@ TIER2_CITIES: dict[str, str] = {
 }
 
 CORRECTION_RE = re.compile(
-    r"\b(?:no\s*,|no\s+\d+|not\s+\d+|i\s+meant|forget\b|ignore\s+that|instead\b|only\s+what|"
+    r"\b(?:no\s*,|no\s+\d+|not\s+\d+|i\s+meant|my\s+mistake|forget\b|ignore\s+that|instead\b|only\s+what|"
     r"nahi\s*,|nhi\s*,|nahi\s+\d+|nhi\s+\d+|badal\s+ke|ki\s+jagah|ke\s+bajay)\b",
     re.I,
 )

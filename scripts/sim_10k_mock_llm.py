@@ -37,7 +37,8 @@ from hrassist import cloud_app, config, guardrails, llm, meter  # noqa: E402
 
 
 def _load_calibration_from_published() -> dict:
-    turns_p = ROOT / "reports" / "published" / "heldout" / "unseen23_391ec19" / "turns.jsonl"
+    held_root = ROOT / "reports" / "published" / "heldout"
+    turns_p = next(iter(sorted(held_root.glob("*/turns.jsonl"))), held_root / "unseen23_verified" / "turns.jsonl")
     rows = [json.loads(ln) for ln in turns_p.read_text(encoding="utf-8").splitlines() if ln.strip()]
 
     screen_in, screen_out = [], []

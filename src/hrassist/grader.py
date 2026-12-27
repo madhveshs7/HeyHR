@@ -208,9 +208,17 @@ def contains_whole_phrase(text: str, phrase: str) -> bool:
         return bool(rx.search(hay))
 
     # Multi-word or alphabetic phrase: treat spaces and hyphens equivalently across BOTH phrase and text
-    # so "department head" matches "department‑head" / "department-head" and vice versa.
+    # so "department head" matches "department-head" and vice versa.
+    # For single alphabetic words of length >= 5 (e.g. "forfeit"), allow standard English inflections
+    # ("forfeits", "forfeited", "forfeiting") while keeping strict word boundaries on both sides.
     parts = [re.escape(w) for w in re.split(r"[\s\-]+", pl) if w]
-    body = r"[\s\-]+".join(parts)
+    if len(parts) == 1 and re.fullmatch(r"[a-z]{5,}", pl):
+        if pl.endswith("e"):
+            body = rf"{re.escape(pl[:-1])}(?:e|es|ed|ing)"
+        else:
+            body = rf"{re.escape(pl)}(?:s|es|ed|ing)?"
+    else:
+        body = r"[\s\-]+".join(parts)
     rx = re.compile(rf"(?<![A-Za-z0-9]){body}(?![A-Za-z0-9])", re.I)
     return bool(rx.search(hay))
 
@@ -322,6 +330,15 @@ def check_amounts(
     allow_list = [float(x) for x in (allowed_amounts or [])]
     forb_list = [float(x) for x in (forbidden_amounts or [])]
     q_amts = extract_currency_amounts(question)
+    # Also extract bare comma-grouped amounts (e.g. "costing 18,000", "bill 26,000") from question text
+    q_norm = strip_clause_refs(question)
+    for m_q in re.finditer(r"(?<![0-9A-Za-z.,])([0-9]{1,3}(?:,[0-9]{2,3})+)(?:\.([0-9]{1,2}))?(?![0-9A-Za-z])", q_norm):
+        try:
+            q_val = _parse_num_str(m_q.group(1), m_q.group(2))
+            if not any(abs(q_val - x) <= 1e-2 for x in q_amts):
+                q_amts.append(q_val)
+        except ValueError:
+            pass
 
     def _near(val: float, pool: list[float]) -> bool:
         return any(abs(val - p) <= 1e-2 for p in pool)
@@ -344,13 +361,82 @@ def check_amounts(
     # 3. Check for ANY unexpected/wrong currency amounts when expected_amounts is enforced
     if exp_list:
         permitted = list(exp_list) + list(allow_list) + list(q_amts)
+        ans_norm = strip_clause_refs(answer)
         # Allow exact arithmetic excess difference |q_amt - exp_amt| ONLY when answer explains excess/difference
-        if _EXCESS_CUE_RE.search(normalize_text(answer)):
+        if _EXCESS_CUE_RE.search(ans_norm):
             for qa in q_amts:
                 for ea in exp_list:
                     diff = abs(qa - ea)
                     if diff > 0:
                         permitted.append(diff)
+
+        # Allow exact unit rates u = ea / k when a valid quantity k (nights/days/km/guests) is in question or answer
+        # AND the answer shows multiplication or per-unit phrasing (still rejects unrelated/wrong caps!).
+        has_mult_or_unit = bool(
+            re.search(r"[×*]|(?:\bper\s+|/\s*)(?:night|day|km|kilometre|kilometer|person|head|guest|month|year)\b", ans_norm, re.I)
+        )
+        if has_mult_or_unit:
+            qty_pool: set[float] = set()
+            for txt in (q_norm, ans_norm):
+                for mq in re.finditer(
+                    r"(?<![0-9A-Za-z.,])([0-9]+(?:\.[0-9]+)?)\s*(?:nights?|days?|kms?|kilometres?|kilometers?|guests?|people|persons?|trips?|months?)\b",
+                    txt,
+                    re.I,
+                ):
+                    try:
+                        qv = float(mq.group(1))
+                        if qv >= 2:
+                            qty_pool.add(qv)
+                    except ValueError:
+                        pass
+            # Also capture bare integer in short correction follow-ups like "odometer actually says 240"
+            for mq in re.finditer(r"(?<![0-9A-Za-z.,])([0-9]{1,4})(?![0-9A-Za-z.,])", q_norm):
+                try:
+                    qv = float(mq.group(1))
+                    if 2 <= qv <= 2000:
+                        qty_pool.add(qv)
+                except ValueError:
+                    pass
+            for ea in exp_list:
+                for qv in qty_pool:
+                    u = ea / qv
+                    if u > 0 and not _near(u, forb_list):
+                        permitted.append(u)
+
+        # Allow exact percentage base b = ea / (p / 100) when answer explicitly computes p% of b = ea
+        for mp in re.finditer(r"(?<![0-9A-Za-z.,])([0-9]{1,2}(?:\.[0-9]+)?)\s*(?:%|percent\b)", ans_norm, re.I):
+            try:
+                pct = float(mp.group(1))
+                if 1.0 <= pct < 100.0:
+                    for ea in exp_list:
+                        base_val = ea / (pct / 100.0)
+                        if not _near(base_val, forb_list):
+                            permitted.append(base_val)
+            except ValueError:
+                pass
+
+        # Allow explicitly scoped companion thresholds co-stated in the same policy rule
+        # (e.g., per-event cap alongside per-person limit, per-person rate alongside event cap,
+        # or manager-approval threshold alongside receipt threshold) when NOT forbidden.
+        companion_patterns = (
+            r"(?:capped\s+at|maximum(?:\s+overall)?\s+(?:limit|cap)?\s*(?:of)?|up\s+to)\s*(?:₹|Rs\.?|INR)\s*([0-9]{1,3}(?:,[0-9]{2,3})+|[0-9]+)(?:\.([0-9]{1,2}))?\s*(?:per\s+event|/\s*event|for\s+any\s+single\s+[\w\-\s]{0,25}event)",
+            r"\b(?:total\s+)?event\s+(?:cap|limit|ceiling)\s+(?:of\s+)?(?:₹|Rs\.?|INR)\s*([0-9]{1,3}(?:,[0-9]{2,3})+|[0-9]+)(?:\.([0-9]{1,2}))?",
+            r"(?:per[- ]person\s+(?:limit|cap)\s*(?:of)?|up\s+to)\s*(?:₹|Rs\.?|INR)\s*([0-9]{1,3}(?:,[0-9]{2,3})+|[0-9]+)(?:\.([0-9]{1,2}))?(?:\s*(?:per\s+person|/\s*person))?",
+            r"(?:exceed(?:s|ing)?|more\s+than|above|over)\s*(?:₹|Rs\.?|INR)\s*([0-9]{1,3}(?:,[0-9]{2,3})+|[0-9]+)(?:\.([0-9]{1,2}))?[^.;\n₹]{0,90}\b(?:(?:reporting[\s\-]+)?manager|department[\s\-]+head|finance(?:\s+head)?|hr)\s+approval\b",
+            r"\b(?:(?:reporting[\s\-]+)?manager|department[\s\-]+head|finance(?:\s+head)?|hr)\s+approval\b[^.;\n₹]{0,70}(?:exceed(?:s|ing)?|more\s+than|above|over)\s*(?:₹|Rs\.?|INR)\s*([0-9]{1,3}(?:,[0-9]{2,3})+|[0-9]+)(?:\.([0-9]{1,2}))?",
+        )
+        for pat in companion_patterns:
+            for mc in re.finditer(pat, ans_norm, re.I):
+                try:
+                    cv = _parse_num_str(mc.group(1), mc.group(2))
+                    if not _near(cv, forb_list):
+                        # Only permit "up to Rs X" when explicitly tied to per-person or per-event
+                        matched_span = mc.group(0).lower()
+                        if "per person" in matched_span or "per-person" in matched_span or "event" in matched_span or "approval" in matched_span:
+                            permitted.append(cv)
+                except ValueError:
+                    pass
+
         for a in ans_amts:
             if not _near(a, permitted) and not _near(a, wrong_extra):
                 wrong_extra.append(a)

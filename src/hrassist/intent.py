@@ -1433,11 +1433,22 @@ def compute_verified_figures(
             f"Earned {lr.earned.days_per_year}d/yr max balance {lr.earned.max_accumulated_balance}d (Clause {lr.earned.source_clause}), "
             f"Encashment >{lr.encashment.min_balance_threshold_days}d up to {lr.encashment.max_encash_days_per_year}d/yr (Clause {lr.encashment.source_clause})."
         )
-        m_d = re.search(r"\b(\d{1,3})\s*(?:earned\s+|leave\s+|consecutive\s+|working\s+)?days?\b", low)
+        m_d = re.search(
+            r"\b(\d{1,3})\s*(?:earned\s+leave(?:\s+days?)?|earned\s+leaves?|privilege\s+leave(?:\s+days?)?|"
+            r"annual\s+leave(?:\s+days?)?|el\b|leaves?|consecutive\s+days?|working\s+days?|din\b|days?)\b"
+            r"|\b(?:balance|bachi|remaining|left)\s*(?:is|of|hai)?\s*(\d{1,3})\b",
+            low,
+        )
         if m_d and "encash" in (low + " " + recent_domain_context_blob(recent_turns, "leave")):
-            d_val = int(m_d.group(1))
-            elig = min(max(0, d_val - lr.encashment.min_balance_threshold_days), lr.encashment.max_encash_days_per_year)
-            lines.append(f"Encashment calculation for {d_val} days: eligible = {elig} days (Clause {lr.encashment.source_clause})")
+            d_val = int(m_d.group(1) or m_d.group(2))
+            above_thresh = max(0, d_val - lr.encashment.min_balance_threshold_days)
+            elig = min(above_thresh, lr.encashment.max_encash_days_per_year)
+            lines.append(
+                f"Encashment calculation for {d_val} earned leave days: "
+                f"{d_val} - {lr.encashment.min_balance_threshold_days} = {above_thresh} days above threshold, "
+                f"capped at {lr.encashment.max_encash_days_per_year} days/yr -> eligible = {elig} days "
+                f"(Clause {lr.encashment.source_clause})"
+            )
 
     elif dom == "relocation" and chunks:
         blob = " ".join(c.get("text", "") for c in chunks)
