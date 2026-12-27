@@ -1,0 +1,46 @@
+{
+  "domain": "leave",
+  "policy_version": "1.0",
+  "reviewed_by": "auto-parsed",
+  "casual": {
+    "days_per_year": 8,
+    "advance_notice_working_days": 2,
+    "carry_forward": false,
+    "encashable": false,
+    "source_clause": "L2.1"
+  },
+  "sick": {
+    "days_per_year": 10,
+    "med_cert_after_consecutive_days": 2,
+    "carry_forward": false,
+    "encashable": false,
+    "source_clause": "L2.2"
+  },
+  "earned": {
+    "days_per_year": 18,
+    "accrual_per_month": 1.5,
+    "approval_min_days": 3,
+    "advance_notice_working_days": 7,
+    "approver": "reporting manager",
+    "carry_forward_max_days": 15,
+    "max_accumulated_balance": 45,
+    "source_clause": "L3.1"
+  },
+  "encashment": {
+    "min_balance_threshold_days": 30,
+    "max_encash_days_per_year": 10,
+    "casual_sick_encashable": false,
+    "source_clause": "L3.2"
+  },
+  "parental": {
+    "maternity_weeks": 26,
+    "paternity_working_days": 10,
+    "paternity_window_months": 6,
+    "source_clause": "L4.1"
+  },
+  "notice_period": {
+    "planned_leave_allowed": false,
+    "emergency_approvers": "department head and HR",
+    "source_clause": "L5.1"
+  }
+}

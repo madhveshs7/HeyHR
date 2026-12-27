@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="HeyHR monochrome emblem">
+  <!-- HeyHR Monochrome Monogram: 64x64 architectural grid -->
+  <path d="M12 13 V51" stroke="currentColor" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40 13 V40" stroke="currentColor" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12 32 H30 C36.5 32 40 35.8 40 42 C40 46.8 43 50 48 51" stroke="currentColor" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="52" cy="14.5" r="4.5" fill="currentColor"/>
+</svg>

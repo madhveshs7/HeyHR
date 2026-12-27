@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 228 64" fill="none" role="img" aria-label="HeyHR">
+  <!-- HeyHR Horizontal Lockup: 64x64 Monogram + Display Serif "Hey" + Geometric Bold Sans "HR" -->
+  <g transform="translate(2, 4) scale(0.875)">
+    <path d="M12 13 V51" stroke="currentColor" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M40 13 V40" stroke="currentColor" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M12 32 H30 C36.5 32 40 35.8 40 42 C40 46.8 43 50 48 51" stroke="currentColor" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="52" cy="14.5" r="4.5" fill="#C8A45C"/>
+  </g>
+  <text x="68" y="45" fill="currentColor"><tspan font-family="'Instrument Serif', Georgia, 'Times New Roman', serif" font-size="42" font-weight="400" letter-spacing="-0.015em">Hey</tspan><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="33" font-weight="700" letter-spacing="0.02em" dx="2">HR</tspan></text>
+</svg>

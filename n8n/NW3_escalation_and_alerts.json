@@ -1,0 +1,95 @@
+{
+  "id": "NW3_ESCALATION_ALERTS_WORKFLOW",
+  "name": "NW3 — HR Escalations & Security Guardrail Alerts",
+  "active": true,
+  "nodes": [
+    {
+      "id": "nw3-webhook",
+      "webhookId": "nw3-escalation-alerts",
+      "name": "Escalation & Alert Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 260],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "nw3-escalation-alerts",
+        "responseMode": "lastNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "nw3-parse",
+      "name": "Normalize Escalation or Security Event",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [470, 260],
+      "parameters": {
+        "jsCode": "const raw = $input.first().json;\nconst body = raw.body || raw;\nconst p = body.payload || {};\nreturn [{ json: {\n  workflow: 'NW3',\n  status: 'processed_by_n8n',\n  event_type: body.event_type || 'alert',\n  escalation_id: p.escalation_id || null,\n  session_id: p.session_id || null,\n  domain: p.domain || null,\n  question: p.question || null,\n  reason: p.reason || null,\n  summary: p.summary || p.question || body.event_type || 'Alert',\n  processed_at: new Date().toISOString()\n}}];"
+      }
+    },
+    {
+      "id": "nw3-switch",
+      "name": "Split HR Question vs Security Alert",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [730, 260],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-nw3-esc",
+              "leftValue": "={{ $json.event_type }}",
+              "rightValue": "hr_question_escalated",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "nw3-hr-queue",
+      "name": "Queue Unanswered HR Question (Tier 1 Cache Loop)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1010, 180],
+      "parameters": {
+        "jsCode": "const item = $input.first().json;\nreturn [{ json: { ...item, channel: 'hr_knowledge_gap_queue', cache_publish_ready: true } }];"
+      }
+    },
+    {
+      "id": "nw3-sec-alert",
+      "name": "Flag Security Guardrail Incident",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1010, 340],
+      "parameters": {
+        "jsCode": "const item = $input.first().json;\nreturn [{ json: { ...item, channel: 'security_incident_log', severity: 'HIGH' } }];"
+      }
+    }
+  ],
+  "connections": {
+    "Escalation & Alert Webhook": {
+      "main": [[{ "node": "Normalize Escalation or Security Event", "type": "main", "index": 0 }]]
+    },
+    "Normalize Escalation or Security Event": {
+      "main": [[{ "node": "Split HR Question vs Security Alert", "type": "main", "index": 0 }]]
+    },
+    "Split HR Question vs Security Alert": {
+      "main": [
+        [{ "node": "Queue Unanswered HR Question (Tier 1 Cache Loop)", "type": "main", "index": 0 }],
+        [{ "node": "Flag Security Guardrail Incident", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}

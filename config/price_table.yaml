@@ -1,0 +1,84 @@
+# Dated price table. Every reported number must carry price_date.
+# Prices in INR per 1M tokens (converted at usd_inr below from published vendor list prices).
+price_date: "2026-12-07"
+usd_inr: 85.0
+
+models:
+  # Large tier (Baseline & Tier 3 escalation)
+  groq/openai/gpt-oss-120b:
+    in_per_m: 12.75      # $0.15 / 1M input
+    out_per_m: 51.00     # $0.60 / 1M output
+  gemini/gemini-3.5-flash:
+    in_per_m: 25.50      # $0.30 / 1M input
+    out_per_m: 212.50    # $2.50 / 1M output
+  gemini/gemini-3-flash-preview:
+    in_per_m: 25.50      # $0.30 / 1M input (free-tier preview reference rate)
+    out_per_m: 212.50    # $2.50 / 1M output
+
+  # Small / Guardrail tier (Tier 2, screening & free-tier failover)
+  groq/llama-3.1-8b-instant:
+    in_per_m: 4.25       # $0.05 / 1M input
+    out_per_m: 6.80      # $0.08 / 1M output
+  groq/openai/gpt-oss-20b:
+    in_per_m: 6.38       # $0.075 / 1M input
+    out_per_m: 25.50     # $0.30 / 1M output
+  groq/openai/gpt-oss-safeguard-20b:
+    in_per_m: 6.38       # $0.075 / 1M input
+    out_per_m: 25.50     # $0.30 / 1M output
+  gemini/gemini-2.5-flash-lite:
+    in_per_m: 8.50       # $0.10 / 1M input (Google AI Studio standard list price)
+    out_per_m: 34.00     # $0.40 / 1M output (Google AI Studio standard list price)
+  gemini/gemini-3.1-flash-lite:
+    in_per_m: 21.25      # $0.25 / 1M input (Google AI Studio standard list price)
+    out_per_m: 127.50    # $1.50 / 1M output (Google AI Studio standard list price)
+
+  # Cross-family Judge & Primary Screener (Qwen family)
+  groq/qwen/qwen3.8-27b:
+    in_per_m: 8.50       # $0.10 / 1M input
+    out_per_m: 25.50     # $0.30 / 1M output
+
+embedding:
+  local-bge-small:
+    per_m: 0.0
+    hosted: false
+  gemini/gemini-embedding-001:
+    per_m: 12.75         # $0.15 / 1M tokens (Google AI Studio published list price)
+    hosted: true
+
+reranker:
+  local-bge-reranker:
+    per_search: 0.0
+    hosted: false
+  hybrid-cross-rerank:
+    per_search: 0.0
+    hosted: false
+
+vector_db:
+  neon_pgvector:
+    per_query: 0.0       # Covered under monthly Postgres/Neon infra allocation
+    hosted: false
+  memory_cosine:
+    per_query: 0.0
+    hosted: false
+
+# Local variable-cost estimate rate (assumed, not an actual cloud/utility invoice).
+# New runs measure Python process CPU time (time.process_time()); historical runs prior to
+# CPU-time instrumentation logged elapsed wall time (time.perf_counter()) as a proxy.
+compute:
+  inr_per_cpu_second: 0.0005
+  basis: "assumed"
+
+# Allocated fixed infrastructure (assumed monthly hosting allocation, not actual billing).
+# includes_local_compute=true means self-hosted CPU work (embed, retrieve, rerank, cache,
+# guardrails) runs inside this fixed allocation and is reported separately as a local
+# estimate (memo) rather than added on top of infra_alloc in all-in cost (prevents double counting).
+infra:
+  monthly_inr: 3000.0
+  expected_monthly_queries: 10000
+  includes_local_compute: true
+  basis: "assumed"
+
+# One-time policy ingestion amortization assumption (not a measured lifetime query count).
+ingestion:
+  expected_lifetime_queries: 50000
+  basis: "assumed"

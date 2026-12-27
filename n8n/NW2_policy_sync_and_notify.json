@@ -1,0 +1,50 @@
+{
+  "id": "NW2_POLICY_SYNC_WORKFLOW",
+  "name": "NW2 — Policy Update & Handbook Diff Broadcast",
+  "active": true,
+  "nodes": [
+    {
+      "id": "nw2-webhook",
+      "webhookId": "nw2-policy-sync-notify",
+      "name": "Policy Change Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 240],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "nw2-policy-sync-notify",
+        "responseMode": "lastNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "nw2-digest",
+      "name": "Build Policy Changelog Digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [500, 240],
+      "parameters": {
+        "jsCode": "const raw = $input.first().json;\nconst body = raw.body || raw;\nconst p = body.payload || {};\nconst ver = p.version_after || p.version || '1.0';\nreturn [{ json: {\n  workflow: 'NW2',\n  status: 'processed_by_n8n',\n  event_type: body.event_type || 'policy_updated',\n  version_before: p.version_before || null,\n  version: ver,\n  snapshot_id: p.snapshot_id || null,\n  old_value: p.old_value ?? null,\n  new_value: p.new_value ?? null,\n  detected_domains: p.detected_domains || (p.domain ? [p.domain] : ['handbook']),\n  health_score: p.health_score ?? null,\n  patch_cost_inr: p.patch_cost_inr ?? p.total_ingestion_cost_inr ?? 0,\n  summary: p.summary || 'Unified HR handbook updated',\n  announcement: `[HR Policy Sync v${ver}] ${p.summary || 'Handbook updated'} (Event: ${body.event_type || 'policy_updated'})`,\n  processed_at: new Date().toISOString()\n}}];"
+      }
+    },
+    {
+      "id": "nw2-broadcast",
+      "name": "Publish HR Changelog Packet",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [780, 240],
+      "parameters": {
+        "jsCode": "const item = $input.first().json;\nreturn [{ json: { ...item, broadcast_dispatched: true } }];"
+      }
+    }
+  ],
+  "connections": {
+    "Policy Change Webhook Trigger": {
+      "main": [[{ "node": "Build Policy Changelog Digest", "type": "main", "index": 0 }]]
+    },
+    "Build Policy Changelog Digest": {
+      "main": [[{ "node": "Publish HR Changelog Packet", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}

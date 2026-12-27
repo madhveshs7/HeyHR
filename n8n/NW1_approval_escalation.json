@@ -1,0 +1,95 @@
+{
+  "id": "NW1_APPROVAL_WORKFLOW",
+  "name": "NW1 — Approval & Exception Routing (Live Webhook + Callback)",
+  "active": true,
+  "nodes": [
+    {
+      "id": "nw1-webhook",
+      "webhookId": "nw1-approval-escalation",
+      "name": "Approval Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 260],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "nw1-approval-escalation",
+        "responseMode": "lastNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "nw1-format",
+      "name": "Format Approval Card & Callback URL",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [480, 260],
+      "parameters": {
+        "jsCode": "const raw = $input.first().json;\nconst body = raw.body || raw;\nconst t = body.payload || {};\nconst apiBase = (typeof $env !== 'undefined' && $env.HEYHR_API_BASE_URL) ? $env.HEYHR_API_BASE_URL : 'http://host.docker.internal:8000';\nreturn [{ json: {\n  workflow: 'NW1',\n  status: 'processed_by_n8n',\n  event_type: body.event_type || 'approval_requested',\n  ticket_id: t.ticket_id || 'N/A',\n  session_id: t.session_id || '',\n  domain: t.domain || 'reimbursement',\n  requester_name: t.requester_name || 'Employee',\n  request_type: t.request_type || 'Policy Approval',\n  approver: t.approver || 'Department Head',\n  policy_clause: t.policy_clause || 'Policy',\n  decision: t.status || 'PENDING',\n  decision_status: t.status || 'PENDING',\n  reviewer_remark: t.reviewer_remark || '',\n  user_note: t.user_note || '',\n  summary: t.summary || '',\n  callback_endpoint: `${apiBase}/webhooks/n8n/approval-callback`,\n  callback_auth_header: 'X-N8N-Webhook-Secret',\n  notification_card: `[${t.ticket_id || 'APR'}] ${t.request_type || 'Approval'} (${t.status || 'PENDING'}) | Domain: ${t.domain || 'hr'} | Clause ${t.policy_clause || '-'} | Approver: ${t.approver || 'Manager'} | ${t.summary || ''}${t.user_note ? ' | Note: ' + t.user_note : ''}`,\n  processed_at: new Date().toISOString()\n}}];"
+      }
+    },
+    {
+      "id": "nw1-router",
+      "name": "Route New Request vs Manager Decision",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [760, 260],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-nw1-req",
+              "leftValue": "={{ $json.event_type }}",
+              "rightValue": "approval_requested",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "nw1-notify-mgr",
+      "name": "Dispatch Approver Alert Packet",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1040, 180],
+      "parameters": {
+        "jsCode": "const item = $input.first().json;\nreturn [{ json: { ...item, routed_to: 'approver_queue', action_required: `Manager (${item.approver}) review pending` } }];"
+      }
+    },
+    {
+      "id": "nw1-notify-emp",
+      "name": "Dispatch Employee Decision Update",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1040, 340],
+      "parameters": {
+        "jsCode": "const item = $input.first().json;\nreturn [{ json: { ...item, routed_to: 'employee_notification', final_decision: item.decision_status } }];"
+      }
+    }
+  ],
+  "connections": {
+    "Approval Webhook Trigger": {
+      "main": [[{ "node": "Format Approval Card & Callback URL", "type": "main", "index": 0 }]]
+    },
+    "Format Approval Card & Callback URL": {
+      "main": [[{ "node": "Route New Request vs Manager Decision", "type": "main", "index": 0 }]]
+    },
+    "Route New Request vs Manager Decision": {
+      "main": [
+        [{ "node": "Dispatch Approver Alert Packet", "type": "main", "index": 0 }],
+        [{ "node": "Dispatch Employee Decision Update", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}

@@ -1,0 +1,987 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HeyHR — Enterprise HR Intelligence</title>
+  <meta name="description" content="HeyHR — Corporate HR policy guidance, expense validation, leave tracking, and confidential workplace support." />
+  <meta name="theme-color" content="#0F1115" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#FAF7F0" media="(prefers-color-scheme: light)" />
+  <link rel="icon" type="image/svg+xml" href="/static/brand/favicon.svg" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/brand/apple-touch-icon.png" />
+  <link rel="manifest" href="/static/brand/site.webmanifest" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="HeyHR" />
+  <meta property="og:title" content="HeyHR — Enterprise HR Intelligence" />
+  <meta property="og:description" content="Clause-cited HR policy answers routed through the 4-tier Answer Ladder for minimal cost per resolution." />
+  <meta property="og:image" content="/static/brand/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="HeyHR — Enterprise HR Intelligence" />
+  <meta name="twitter:description" content="Deterministic HR policy, leave, and expense intelligence powered by the 4-tier Answer Ladder." />
+  <meta name="twitter:image" content="/static/brand/og-image.png" />
+  <link rel="preload" href="/static/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <script>
+    (function(){try{var s=localStorage.getItem("heyhr_theme");var t=s==="light"||s==="dark"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t);}catch(_){}})();
+  </script>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
+  <!-- TOP ACTIVITY BAR -->
+  <div class="ambient-bg-stage" id="bgStage" aria-hidden="true">
+    <div class="top-activity-bar"></div>
+  </div>
+
+  <!-- ==================== ENTERPRISE AUTH PORTAL (EMPLOYEE | ADMIN) ==================== -->
+  <div class="auth-gate" id="authGate">
+    <div class="auth-monolith">
+      <!-- Left Architectural Brand Showcase -->
+      <section class="auth-showcase" aria-label="HeyHR Overview">
+        <div class="auth-showcase-top">
+          <div class="auth-brand-row">
+            <div class="emblem-circle" aria-hidden="true">
+              <svg class="brand-crest-svg heyhr-mark-reveal" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path class="mark-stroke mark-pillar-l" d="M12 13 V51" stroke="currentColor" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path class="mark-stroke mark-pillar-r" d="M40 13 V40" stroke="currentColor" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path class="mark-stroke mark-bridge" d="M12 32 H30 C36.5 32 40 35.8 40 42 C40 46.8 43 50 48 51" stroke="currentColor" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle class="mark-spark" cx="52" cy="14.5" r="4.5"/>
+              </svg>
+            </div>
+            <div>
+              <div class="auth-brand-title"><span class="wordmark-hey">Hey</span><span class="wordmark-hr">HR</span></div>
+              <div class="auth-brand-sub">Workforce Policy &amp; Expense Intelligence</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="auth-showcase-body">
+          <h1 class="auth-headline">HR policy guidance.<br/>Cited to the exact clause.</h1>
+          <p class="auth-lead">Policy Q&amp;A, receipt submission, leave balances, and confidential support.</p>
+
+          <ul class="auth-pillars" aria-label="Platform capabilities">
+            <li class="auth-pillar">
+              <span class="pillar-dot pillar-t2" aria-hidden="true"></span>
+              <div>
+                <div class="auth-pillar-title">Clause-Cited Guidance</div>
+                <div class="auth-pillar-desc">Answers cite active handbook clauses with verbatim source links.</div>
+              </div>
+            </li>
+            <li class="auth-pillar">
+              <span class="pillar-dot pillar-gold" aria-hidden="true"></span>
+              <div>
+                <div class="auth-pillar-title">Live Policy Governance</div>
+                <div class="auth-pillar-desc">Edit caps and clauses live with full audit history and rollback.</div>
+              </div>
+            </li>
+            <li class="auth-pillar">
+              <span class="pillar-dot pillar-t0" aria-hidden="true"></span>
+              <div>
+                <div class="auth-pillar-title">Confidential Safety Support</div>
+                <div class="auth-pillar-desc">Immediate ICC and crisis contacts — message text never stored.</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Right Credential Card -->
+      <section class="auth-card" id="authCard" aria-label="Sign in or create account">
+        <div class="auth-card-topbar">
+          <div class="mobile-auth-brand">
+            <span class="mobile-brand-mark"><span class="wordmark-hey">Hey</span><span class="wordmark-hr">HR</span></span>
+            <span class="muted">Enterprise Suite</span>
+          </div>
+          <button type="button" class="theme-toggle-btn" id="authThemeToggleBtn" title="Switch Light / Dark Theme" aria-label="Toggle color theme">
+            <svg class="icon-svg theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+            <svg class="icon-svg theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <span class="theme-toggle-lbl">Light</span>
+          </button>
+        </div>
+
+        <div class="portal-switcher" id="authRoleSwitcher" role="tablist" aria-label="Select portal">
+          <button type="button" class="portal-tab active" data-role="employee" role="tab" aria-selected="true" tabindex="0">
+            <span class="portal-tab-title">Employee Portal</span>
+            <span class="portal-tab-sub">Concierge · Leave · Trips · Bills</span>
+          </button>
+          <button type="button" class="portal-tab admin-tab" data-role="admin" role="tab" aria-selected="false" tabindex="-1">
+            <span class="portal-tab-title">Admin Console</span>
+            <span class="portal-tab-sub">Policies · Forensics · Compliance</span>
+          </button>
+        </div>
+
+        <div class="auth-mode-row">
+          <h2 id="authFormTitle">Employee Sign In</h2>
+          <div class="auth-mode-pills" id="authModePills" role="tablist" aria-label="Authentication mode">
+            <button type="button" class="mode-pill active" data-amode="login" role="tab" aria-selected="true" tabindex="0">Sign In</button>
+            <button type="button" class="mode-pill" data-amode="signup" role="tab" aria-selected="false" tabindex="-1">Sign Up</button>
+          </div>
+        </div>
+
+        <div class="auth-alert hidden" id="authAlert" role="alert" aria-live="polite"></div>
+
+        <form id="authForm" class="stack-form" novalidate>
+          <label class="field hidden" id="authNameField">
+            <span>Full Name</span>
+            <input type="text" id="authFullName" placeholder="e.g. Priya Menon" autocomplete="name" aria-describedby="authNameError" />
+            <span class="field-error hidden" id="authNameError" role="alert"></span>
+          </label>
+
+          <label class="field">
+            <span>Work Email</span>
+            <input type="email" id="authEmail" placeholder="name@company.com" autocomplete="email" required aria-describedby="authEmailError" />
+            <span class="field-error hidden" id="authEmailError" role="alert"></span>
+          </label>
+
+          <label class="field">
+            <span>Password</span>
+            <div class="password-wrap">
+              <input type="password" id="authPassword" placeholder="Enter your password" autocomplete="current-password" required minlength="6" aria-describedby="authPasswordError" />
+              <button type="button" class="password-toggle-btn" id="toggleAuthPasswordBtn" aria-label="Show password" aria-pressed="false" title="Show or hide password">
+                <svg class="icon-svg pw-eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg class="icon-svg pw-eye-off hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-6.5 0-10-8-10-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c6.5 0 10 8 10 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+              </button>
+            </div>
+            <span class="field-error hidden" id="authPasswordError" role="alert"></span>
+          </label>
+
+          <div class="form-row hidden" id="authEmployeeExtra">
+            <label class="field">
+              <span>Department</span>
+              <input type="text" id="authDept" value="Engineering" placeholder="e.g. Engineering, Finance" />
+            </label>
+            <div class="field">
+              <span>Employee Grade</span>
+              <div class="muted" style="font-size:0.78rem; padding:10px 2px 0">Assigned by HR Admin after signup</div>
+            </div>
+          </div>
+
+          <label class="field hidden" id="authAdminCodeField">
+            <span>Administrator Access Code</span>
+            <input type="text" id="authAdminCode" placeholder="Enter your organization's Admin Access Key" autocomplete="off" disabled aria-describedby="authAdminCodeError" />
+            <span class="field-error hidden" id="authAdminCodeError" role="alert"></span>
+          </label>
+
+          <button type="submit" class="btn-luxury full-width" id="authSubmitBtn">Sign In to Employee Portal</button>
+        </form>
+
+        <div class="auth-oauth-wrap hidden" id="googleAuthWrap">
+          <div class="auth-divider"><span>or</span></div>
+          <a class="btn-google full-width" id="googleSignInBtn" href="/auth/google/start?role=employee">
+            <svg class="google-g-ico" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+            </svg>
+            <span id="googleSignInLabel">Continue with Google</span>
+          </a>
+        </div>
+
+        <div class="auth-demo-bar hidden" id="authDemoBar">
+          <span class="muted" id="authDemoHint">Demo mode</span>
+          <button type="button" class="btn-ghost-sm auth-demo-btn" id="fillDemoCredsBtn">Fill Demo Employee</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ==================== FOREGROUND APPLICATION (Strictly Role-Isolated) ==================== -->
+  <div class="app-shell hidden" id="appShell">
+    <header class="topbar">
+      <div class="brand">
+        <button type="button" class="btn-ghost mobile-drawer-btn hidden" id="empDrawerToggle" title="Open Workspace Rail" aria-label="Toggle workspace rail">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+        </button>
+        <div class="brand-crest-sm" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 13 V51" stroke="currentColor" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M40 13 V40" stroke="currentColor" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 32 H30 C36.5 32 40 35.8 40 42 C40 46.8 43 50 48 51" stroke="currentColor" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle class="mark-spark" cx="52" cy="14.5" r="4.5"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name"><span class="wordmark-hey">Hey</span><span class="wordmark-hr">HR</span></span>
+          <span class="brand-sub">Enterprise Suite</span>
+        </div>
+        <span class="portal-role-badge" id="portalRoleBadge">Employee Portal</span>
+      </div>
+
+      <div class="header-right">
+        <div class="employee-only-actions" id="employeeHeaderActions">
+          <button type="button" class="btn-ghost" id="openApprovalModalBtn" title="Submit an approval or policy exception request">Raise Approval</button>
+          <button type="button" class="btn-ghost race-toggle-btn" id="raceModeToggle" aria-pressed="false" title="Compare Naive RAG Baseline vs. 4-Tier Ladder side-by-side">Cost Race: Off</button>
+          <button type="button" class="btn-ghost" id="newSessionBtn">New Chat</button>
+        </div>
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" title="Switch Light / Dark Theme" aria-label="Toggle color theme">
+          <svg class="icon-svg theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-svg theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="theme-toggle-lbl">Light</span>
+        </button>
+        <div class="user-profile-pill" id="userProfilePill">
+          <span class="user-avatar" id="userAvatarInitials">AS</span>
+          <span class="user-meta-text" id="userProfileText">Employee</span>
+        </div>
+        <button type="button" class="btn-ghost btn-signout" id="signOutBtn">Sign Out</button>
+      </div>
+    </header>
+
+    <div id="mainContent" tabindex="-1"></div>
+
+    <!-- ==================== EMPLOYEE PORTAL (ONLY VISIBLE TO EMPLOYEES) ==================== -->
+    <main class="view employee-layout" id="view-chat">
+      <div class="drawer-backdrop hidden" id="empDrawerBackdrop" aria-hidden="true"></div>
+
+      <div class="employee-grid">
+        <!-- Left Executive Workspace Rail -->
+        <aside class="emp-sidebar" id="empSidebar" aria-label="Employee workspace">
+          <div class="emp-rail-tabs" id="empRailTabs" role="tablist" aria-label="Workspace sections">
+            <button type="button" class="rail-tab active" data-erail="workspace" role="tab" aria-selected="true" tabindex="0">My Workspace</button>
+            <button type="button" class="rail-tab" data-erail="trips" role="tab" aria-selected="false" tabindex="-1">Trip Estimator</button>
+          </div>
+
+          <!-- Rail Pane 1: My Workspace (Sessions + Leave Wallet + Approvals + Claims) -->
+          <div class="emp-rail-pane active" id="erail-workspace">
+            <div class="rail-section">
+              <div class="rail-head">
+                <span>Sessions</span>
+                <button type="button" class="rail-link-btn" id="railNewChatBtn">+ New Chat</button>
+              </div>
+              <div id="empSessionsWrap" class="rail-items-list session-list"><div class="rail-empty">Current session active.</div></div>
+            </div>
+            <div class="rail-section">
+              <div class="rail-head">
+                <span>Leave Balances</span>
+                <button type="button" class="rail-link-btn" id="toggleLeaveApplyBtn">+ Apply</button>
+              </div>
+              <div id="empLeaveWalletWrap" class="wallet-list">Loading...</div>
+
+              <form id="quickLeaveForm" class="rail-mini-form hidden">
+                <div class="mini-row">
+                  <select id="qlType">
+                    <option value="CL">Casual (CL)</option>
+                    <option value="SL">Sick (SL)</option>
+                    <option value="EL">Earned (EL)</option>
+                  </select>
+                  <input type="number" id="qlDays" value="1" min="0.5" max="30" step="0.5" placeholder="Days" />
+                </div>
+                <input type="date" id="qlDate" required />
+                <input type="text" id="qlReason" placeholder="Brief reason (optional)" />
+                <button type="submit" class="btn-primary-sm full-width" id="qlSubmitBtn">Submit Leave Request</button>
+                <div id="qlStatusMsg" class="rail-msg hidden"></div>
+              </form>
+            </div>
+
+            <div class="rail-section">
+              <div class="rail-head">
+                <span>My Approvals</span>
+                <div style="display:flex; gap:10px; align-items:center">
+                  <button type="button" class="rail-link-btn" id="railRaiseApprovalBtn">+ Raise</button>
+                  <button type="button" class="rail-link-btn" id="refreshEmpWorkspaceBtn">Refresh</button>
+                </div>
+              </div>
+              <div id="empApprovalsWrap" class="rail-items-list"><div class="rail-empty">No approval tickets yet.</div></div>
+            </div>
+
+            <div class="rail-section">
+              <div class="rail-head">
+                <span>My Claims Ledger</span>
+              </div>
+              <div id="empClaimsWrap" class="rail-items-list"><div class="rail-empty">Upload a bill in Chat to submit it to HR.</div></div>
+            </div>
+
+            <div class="rail-section rail-safety-card" aria-label="Confidential workplace safety contacts">
+              <div class="rail-head">
+                <span>Confidential Safety Support</span>
+              </div>
+              <div class="rail-safety-body">
+                <div><strong>ICC (POSH):</strong> icc-confidential@company.com</div>
+                <div><strong>24/7 Helpline:</strong> 14416 / 1-800-891-4416</div>
+                <div><strong>Emergency:</strong> 112</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rail Pane 2: Zero-LLM Pre-Trip Estimator & Multi-Bill Bundler -->
+          <div class="emp-rail-pane" id="erail-trips">
+            <div class="rail-section">
+              <div class="rail-head">
+                <span>Pre-Trip Cap Estimator</span>
+                <span class="zero-cost-tag">Tier 0 · ₹0</span>
+              </div>
+              <form id="tripEstimateForm" class="rail-mini-form">
+                <input type="text" id="tripTitleInput" placeholder="Trip Name (e.g. Q4 Client Visit)" value="Client Site Visit" />
+                <div class="mini-row">
+                  <input type="text" id="tripCityInput" value="Mumbai" placeholder="City" required />
+                  <input type="number" id="tripNightsInput" value="3" min="1" max="30" placeholder="Nights" required />
+                </div>
+                <div class="mini-row">
+                  <div class="rail-grade-pill muted" id="tripAccountGrade" title="Admin-assigned account grade" style="font-size:0.78rem; padding:6px 8px; border:1px solid var(--border); border-radius:6px; align-self:center">Grade: L1</div>
+                  <input type="number" id="tripCarKmInput" value="0" min="0" max="2000" placeholder="Car km (opt)" />
+                </div>
+                <div class="mini-btn-row">
+                  <button type="submit" class="btn-primary-sm" id="tripCalcBtn">Calculate Cap</button>
+                  <button type="button" class="btn-ghost-sm" id="tripCreateBundleBtn">Save Bundle</button>
+                </div>
+              </form>
+              <div id="tripEstimateResult" class="trip-est-box hidden"></div>
+            </div>
+
+            <div class="rail-section">
+              <div class="rail-head">
+                <span>My Trip Bundles</span>
+              </div>
+              <div id="empTripsWrap" class="rail-items-list"><div class="rail-empty">Save an estimate above to bundle bills.</div></div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right Executive Concierge Conversation Column -->
+        <section class="chat-stage">
+          <div class="active-policies-strip" id="activePoliciesStrip">
+            <div class="strip-pills" id="activePolicyPills">
+              <span class="policy-chip">Reimbursement</span>
+              <span class="policy-chip">Leave</span>
+            </div>
+            <span class="strip-hint hidden" id="raceModeHint">Live Cost Race ON — next prompt races Baseline vs. 4-Tier Ladder</span>
+          </div>
+
+          <div class="chat-messages" id="chatMessages" role="log" aria-live="polite" aria-relevant="additions" aria-label="Policy conversation"></div>
+
+          <div class="quick-prompts" id="quickPrompts" aria-label="Suggested questions">
+            <button type="button" class="quick-chip" data-q="I'm L3 staying in Mumbai at Rs 9,000 per night for 2 nights">L3 Over-Cap Hotel (Exception)</button>
+            <button type="button" class="quick-chip" data-q="I need 12 days of casual leave this year">12 Days Casual Leave (Over Quota)</button>
+            <button type="button" class="quick-chip" data-q="I need 4 days of sick leave — do I need a medical certificate?">Sick Leave 4 Days</button>
+            <button type="button" class="quick-chip" data-q="I have 38 earned leave days at year-end. How many can I encash?">Leave Encashment Math</button>
+          </div>
+
+          <div class="chat-bill-bar hidden" id="chatBillAttachBar">
+            <span class="chat-bill-name" id="chatBillFileName">bill.pdf</span>
+            <div class="chat-bill-opts">
+              <span class="check-pill" id="chatBillAccountGrade" title="Admin-assigned account grade">L1</span>
+              <input type="text" id="chatBillCity" value="Mumbai" placeholder="City" title="City" aria-label="Travel city" />
+              <select id="chatBillTripSelect" title="Attach to Trip Bundle (optional)" aria-label="Trip bundle">
+                <option value="">Standalone Claim</option>
+              </select>
+              <button type="button" class="chat-bill-clear" id="chatBillClearBtn" title="Remove attachment" aria-label="Remove attached bill">&times;</button>
+            </div>
+          </div>
+
+          <form class="chat-input-bar" id="chatForm">
+            <input type="file" id="chatBillFileInput" accept=".pdf,.png,.jpg,.jpeg,.webp,.txt" hidden />
+            <button type="button" class="btn-upload-bill" id="chatUploadBillBtn" title="Upload a reimbursement bill (.pdf, .png, .jpg, .webp, .txt)">
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span>Upload Bill</span>
+            </button>
+            <textarea
+              id="chatInput"
+              rows="1"
+              aria-label="Ask an HR policy question"
+              placeholder="Ask about HR policies or upload a bill..."
+              autocomplete="off"
+            ></textarea>
+            <button type="submit" class="btn-send" id="sendBtn">Send</button>
+          </form>
+          <div class="chat-kbd-hint" aria-hidden="true">
+            <span><kbd>Enter</kbd> send</span>
+            <span><kbd>Shift</kbd>+<kbd>Enter</kbd> newline</span>
+            <span><kbd>/</kbd> focus</span>
+            <span><kbd>Esc</kbd> close modal</span>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ==================== ADMIN COMMAND CENTER (ONLY VISIBLE TO ADMINS) ==================== -->
+    <main class="view admin-layout" id="view-admin">
+      <!-- Left Vertical Executive Sidebar Navigation -->
+      <aside class="admin-sidebar" id="adminSidebar" role="tablist" aria-label="Admin sections" aria-orientation="vertical">
+        <div class="nav-group">
+          <div class="nav-group-label">Policy Governance</div>
+          <button type="button" class="sub-tab active" data-subtab="upload" role="tab" aria-selected="true" tabindex="0">
+            <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span>Unified Handbook</span>
+          </button>
+          <button type="button" class="sub-tab" data-subtab="rules" role="tab" aria-selected="false" tabindex="-1">
+            <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            <span>Inline Policy Editor</span>
+          </button>
+          <button type="button" class="sub-tab" data-subtab="compliance" role="tab" aria-selected="false" tabindex="-1">
+            <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>Policy Compliance</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Operations &amp; Claims</div>
+          <button type="button" class="sub-tab" data-subtab="validate" role="tab" aria-selected="false" tabindex="-1">
+            <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            <span>Claim Audit &amp; Payout</span>
+          </button>
+          <button type="button" class="sub-tab" data-subtab="approvals" role="tab" aria-selected="false" tabindex="-1">
+            <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <span>Approvals &amp; Escalations</span>
+            <span class="nav-pending-dot hidden" id="navPendingDot" aria-hidden="true"></span>
+            <span class="badge-count hidden" id="approvalsTabBadge">0</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Intelligence &amp; Audit</div>
+          <button type="button" class="sub-tab" data-subtab="analytics" role="tab" aria-selected="false" tabindex="-1">
+            <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <span>Cost &amp; Analytics</span>
+          </button>
+          <button type="button" class="sub-tab" data-subtab="users" role="tab" aria-selected="false" tabindex="-1">
+            <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Users &amp; Auth Log</span>
+          </button>
+        </div>
+
+        <div class="sidebar-export-box">
+          <div class="nav-group-label">Finance Exports</div>
+          <a class="export-link-btn" href="/admin/export/claims.csv" download>Claims Ledger (.csv)</a>
+          <a class="export-link-btn" href="/admin/export/approvals.csv" download>Approvals Log (.csv)</a>
+          <a class="export-link-btn" href="/admin/export/compliance.csv" download>Compliance Matrix (.csv)</a>
+          <a class="export-link-btn export-pack-cta" href="/admin/export/audit-pack.html" target="_blank" rel="noopener">Executive Audit Pack (PDF)</a>
+        </div>
+      </aside>
+
+      <!-- Main Admin Content Stage -->
+      <div class="admin-main">
+        <div class="admin-masthead">
+          <div>
+            <div class="masthead-eyebrow">Admin Console</div>
+            <h1 class="masthead-title" id="adminSectionTitle">Unified Policy Handbook</h1>
+            <p class="muted masthead-desc" id="adminSectionDesc">Upload, diff, and activate company HR handbooks.</p>
+          </div>
+        </div>
+
+        <!-- SUB-TAB: REIMBURSEMENT VALIDATION & TRIP BUNDLES -->
+        <div class="subview" id="subview-validate">
+          <div class="validate-grid">
+            <section class="panel-card">
+              <h2>Reimbursement Claim Audit &amp; Approval</h2>
+              <p class="muted" style="margin-bottom:14px">Upload a receipt to run authenticity checks and compute the policy payout.</p>
+
+              <form id="billValidateForm" class="stack-form">
+                <label class="dropzone" id="billDropzone">
+                  <input type="file" id="billFileInput" accept=".pdf,.png,.jpg,.jpeg,.webp,.txt" hidden />
+                  <div class="dropzone-title" id="billDropzoneTitle">Drop a bill/receipt here or click to browse</div>
+                  <div class="dropzone-sub">PDF invoices, images (PNG/JPG/WEBP), or text receipts</div>
+                </label>
+
+                <div class="form-row form-row-3">
+                  <label class="field">
+                    <span>Employee Account (Admin Grade)</span>
+                    <select id="billEmployeeSelect">
+                      <option value="">My Account Grade</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span>City</span>
+                    <input type="text" id="billCityInput" value="Mumbai" placeholder="e.g. Mumbai, Pune, Bengaluru" />
+                  </label>
+                  <label class="field">
+                    <span>Category</span>
+                    <select id="billCategorySelect">
+                      <option value="auto" selected>Auto-Detect</option>
+                      <option value="hotel">Hotel Stay</option>
+                      <option value="meals">Daily Meals</option>
+                      <option value="conveyance">Local Conveyance</option>
+                      <option value="air">Air Travel</option>
+                      <option value="broadband">Broadband / WFH</option>
+                    </select>
+                  </label>
+                </div>
+
+                <div class="form-row">
+                  <label class="field">
+                    <span>Nights / Days (optional)</span>
+                    <input type="number" id="billNightsInput" min="1" max="60" placeholder="Auto from bill" />
+                  </label>
+                  <label class="field">
+                    <span>Days Since Trip (deadline check)</span>
+                    <input type="number" id="billDaysSinceInput" min="0" max="365" placeholder="Auto from bill date" />
+                  </label>
+                </div>
+
+                <button type="submit" class="btn-send full-width" id="billValidateBtn">Evaluate Reimbursement Approval</button>
+              </form>
+
+              <div class="sample-section">
+                <div class="card-label" style="margin-bottom:8px">Preview With Forensic Samples (Not Saved as Real Claims)</div>
+                <div class="sample-bill-row" id="sampleBillsWrap">
+                  <button type="button" class="quick-chip sample-bill-btn" data-sample="genuine_hotel">Sample Hotel Bill (Over-Cap + Minibar)</button>
+                  <button type="button" class="quick-chip sample-bill-btn" data-sample="genuine_meal">Sample Meal Bill (Alcohol + Tip)</button>
+                  <button type="button" class="quick-chip sample-bill-btn" data-sample="ingenuine_forged">Sample Tampered Bill</button>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel-card" id="billResultCard">
+              <div id="billResultEmpty" class="validate-empty">
+                <div class="validate-empty-title">Awaiting Bill Inspection</div>
+                <p class="muted">Upload a receipt, pick a sample, or click <strong>Inspect</strong> below.</p>
+              </div>
+              <div id="billResultContent" class="hidden"></div>
+            </section>
+          </div>
+
+          <section class="panel-card">
+            <div class="section-head">
+              <div>
+                <h2>Employee Bill Spaces &amp; Claim Audit</h2>
+                <p class="muted">Employee uploads grouped by account for HR review.</p>
+              </div>
+              <div class="btn-row" style="flex-wrap:wrap; align-items:center">
+                <select id="adminBillsEmployeeFilter" aria-label="Filter by employee space" style="width:auto; min-width:190px; max-width:250px">
+                  <option value="ALL">All Employee Spaces</option>
+                </select>
+                <a class="btn-ghost" href="/admin/export/claims.csv" download>Export CSV</a>
+                <button type="button" class="btn-ghost" id="refreshBillsQueueBtn">Refresh</button>
+                <button type="button" class="mini-danger-btn" id="clearBillsQueueBtn">Clear All</button>
+              </div>
+            </div>
+            <div id="validatedBillsTable"><p class="muted">No employee bills uploaded yet.</p></div>
+          </section>
+
+          <section class="panel-card">
+            <div class="section-head">
+              <div>
+                <h2>Submitted Multi-Bill Trip Expense Bundles</h2>
+                <p class="muted">Review bundled trip claims against authorized caps.</p>
+              </div>
+              <button type="button" class="btn-ghost" id="refreshAdminTripsBtn">Refresh Trips</button>
+            </div>
+            <div class="table-scroll" id="adminTripsTable"><p class="muted">No trip bundles submitted yet.</p></div>
+          </section>
+        </div>
+
+        <!-- SUB-TAB 1: UNIFIED SINGLE-PDF HANDBOOK UPLOAD -->
+        <div class="subview active" id="subview-upload">
+          <div class="admin-grid">
+            <section class="panel-card">
+              <div class="section-head">
+                <div>
+                  <h2>Unified Single-PDF Policy Engine</h2>
+                  <p class="muted">Upload one handbook (.pdf or .md) to auto-detect policies, diff changes, and activate.</p>
+                </div>
+                <button type="button" class="btn-ghost" id="restoreV1Btn">Restore v1.0</button>
+              </div>
+
+              <form id="uploadForm" class="upload-form">
+                <div class="dropzone" id="dropzone">
+                  <input type="file" id="policyFile" accept=".pdf,.md" hidden />
+                  <div class="drop-title" id="dropLabel">Drop a unified <strong>.pdf</strong> or <strong>.md</strong> HR handbook here, or click to browse</div>
+                  <div class="drop-sub">Auto-detects policies with zero manual mapping</div>
+                </div>
+
+                <div class="form-row">
+                  <label class="field">
+                    <span>Version Override (optional)</span>
+                    <input type="text" id="uploadVersion" placeholder="Auto-bump (e.g. 1.0.1 or 2.0)" />
+                  </label>
+                  <div class="checks-row">
+                    <label class="check-item">
+                      <input type="checkbox" id="optCompileRules" checked />
+                      <span>Auto-compile Tier 0 rules (delta only)</span>
+                    </label>
+                    <label class="check-item">
+                      <input type="checkbox" id="optRunJudge" checked />
+                      <span>Run One-Shot Document Health Judge</span>
+                    </label>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn-send full-width" id="uploadSubmitBtn">Upload, Detect Policies &amp; Activate</button>
+              </form>
+
+              <div class="upload-result hidden" id="uploadResult"></div>
+            </section>
+
+            <section class="panel-card">
+              <div class="section-head">
+                <h2>Active Knowledge Base State</h2>
+              </div>
+              <p class="muted">Active policies, indexed clauses, and per-policy caches.</p>
+              <div id="dbSnapshot" style="margin-top:14px">Loading...</div>
+            </section>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 2: LIVE INLINE POLICY EDITOR & ROLLBACK -->
+        <div class="subview" id="subview-rules">
+          <section class="panel-card">
+            <div class="section-head">
+              <div>
+                <h2>Live Inline Policy Editor</h2>
+                <p class="muted">Update policy caps or clause text live at ₹0.00 LLM cost with 1-click rollback.</p>
+              </div>
+              <div class="mode-pills" id="editorModePills">
+                <button type="button" class="mode-pill active" data-mode="visual">Visual Rules (₹0.00)</button>
+                <button type="button" class="mode-pill" data-mode="clause">Inline Clause Text</button>
+                <button type="button" class="mode-pill" data-mode="json">Raw JSON</button>
+              </div>
+            </div>
+
+            <div class="editor-status hidden" id="inlineEditStatus" role="status" aria-live="polite"></div>
+
+            <!-- MODE A: VISUAL STRUCTURED RULES -->
+            <div class="editor-pane active" id="pane-visual">
+              <div class="inline-toolbar" style="flex-wrap:wrap; gap:10px">
+                <div class="mode-pills" id="visualDomainPills" style="flex-wrap:wrap">
+                  <button type="button" class="mode-pill active" data-vdom="reimbursement">Expense Reimbursement</button>
+                  <button type="button" class="mode-pill" data-vdom="leave">Employee Leave</button>
+                </div>
+                <button type="button" class="btn-ghost" id="refreshStructuredBtn">Refresh Values</button>
+              </div>
+              <div id="visualReimbEditor" class="visual-editor-wrap">Loading structured reimbursement rules...</div>
+              <div id="visualLeaveEditor" class="visual-editor-wrap hidden">Loading structured leave rules...</div>
+              <div id="visualExtendedEditor" class="visual-editor-wrap hidden"></div>
+            </div>
+
+            <!-- MODE B: INLINE CLAUSE TEXT EDITOR -->
+            <div class="editor-pane" id="pane-clause">
+              <div class="form-row" style="margin-bottom:12px">
+                <label class="field">
+                  <span>Active Policy</span>
+                  <select id="clauseDomainSelect"></select>
+                </label>
+                <label class="field">
+                  <span>Policy Clause</span>
+                  <select id="clauseIdSelect"></select>
+                </label>
+              </div>
+              <label class="field" style="margin-bottom:10px">
+                <span>Clause Title</span>
+                <input type="text" id="clauseTitleInput" placeholder="Clause title" />
+              </label>
+              <label class="field" style="margin-bottom:12px">
+                <span>Clause Policy Text (Surgical Single-Clause Patch)</span>
+                <textarea id="clauseTextInput" class="code-editor" style="min-height:170px; font-family:var(--font)" spellcheck="true"></textarea>
+              </label>
+              <div class="btn-row">
+                <button type="button" class="btn-send" id="saveClausePatchBtn">Save Inline Clause Patch (₹0.00)</button>
+              </div>
+            </div>
+
+            <!-- MODE C: RAW JSON RULES -->
+            <div class="editor-pane" id="pane-json">
+              <div class="inline-toolbar">
+                <label class="field" style="flex-direction:row; align-items:center; gap:8px">
+                  <span>Ruleset:</span>
+                  <select id="jsonDomainSelect">
+                    <option value="reimbursement">reimbursement</option>
+                    <option value="leave">leave</option>
+                  </select>
+                </label>
+                <span class="muted" id="rulesFileLabel" style="flex:1"></span>
+                <button type="button" class="btn-send" id="saveRulesBtn">Validate &amp; Save JSON</button>
+              </div>
+              <textarea id="rulesEditor" class="code-editor" spellcheck="false" placeholder="Loading rules JSON..."></textarea>
+              <div class="rules-status" id="rulesStatus"></div>
+            </div>
+          </section>
+
+          <section class="panel-card">
+            <div class="section-head">
+              <div>
+                <h2>Policy Audit Log &amp; 1-Click Rollback</h2>
+                <p class="muted">Versioned snapshots for every policy edit or upload.</p>
+              </div>
+              <button type="button" class="btn-ghost" id="refreshAuditBtn">Refresh Audit</button>
+            </div>
+            <div class="table-scroll" id="policyAuditTable">Loading audit log...</div>
+          </section>
+        </div>
+
+        <!-- SUB-TAB: POLICY COMPLIANCE MATRIX (NEW ENTERPRISE GOVERNANCE) -->
+        <div class="subview" id="subview-compliance">
+          <div class="kpi-strip kpi-strip-4">
+            <div class="panel-card kpi-card"><div class="card-label">Overall Sign-Off Rate</div><div class="kpi-val" id="compKpiRate">not measured</div><div class="kpi-sub">Across Published Policy Changes</div></div>
+            <div class="panel-card kpi-card"><div class="card-label">Published Notices</div><div class="kpi-val" id="compKpiNotices">0</div><div class="kpi-sub">Auto-generated on every edit</div></div>
+            <div class="panel-card kpi-card"><div class="card-label">Tracked Employees</div><div class="kpi-val" id="compKpiEmps">0</div><div class="kpi-sub">Registered User Directory</div></div>
+            <div class="panel-card kpi-card"><div class="card-label">Audit Export</div><div class="kpi-val">CSV</div><div class="kpi-sub"><a class="inline-export-link" href="/admin/export/compliance.csv" download>Download Compliance CSV</a></div></div>
+          </div>
+
+          <section class="panel-card">
+            <div class="section-head">
+              <div>
+                <h2>Employee Policy Read-Acknowledgment Matrix</h2>
+                <p class="muted">Track employee sign-offs on published policy updates.</p>
+              </div>
+              <div class="btn-row">
+                <a class="btn-ghost" href="/admin/export/compliance.csv" download>Export CSV</a>
+                <button type="button" class="btn-ghost" id="refreshComplianceBtn">Refresh Matrix</button>
+              </div>
+            </div>
+            <div class="table-scroll" id="complianceMatrixTable">Loading compliance matrix...</div>
+          </section>
+        </div>
+
+        <!-- SUB-TAB 3: APPROVALS QUEUE & CLEAN-SLATE N8N -->
+        <div class="subview" id="subview-approvals">
+          <div class="kpi-strip kpi-strip-4">
+            <div class="panel-card kpi-card"><div class="card-label">Total Requests</div><div class="kpi-val" id="aprKpiTotal">0</div><div class="kpi-sub">Raised from Employee Portal</div></div>
+            <div class="panel-card kpi-card"><div class="card-label">Pending Review</div><div class="kpi-val accent-amber" id="aprKpiPending">0</div><div class="kpi-sub">Awaiting HR / Manager</div></div>
+            <div class="panel-card kpi-card"><div class="card-label">Approved</div><div class="kpi-val accent-teal" id="aprKpiApproved">0</div><div class="kpi-sub">Live Status Updated in Portal</div></div>
+            <div class="panel-card kpi-card"><div class="card-label">Rejected</div><div class="kpi-val accent-danger" id="aprKpiRejected">0</div><div class="kpi-sub">With Reviewer Remark</div></div>
+          </div>
+
+          <section class="panel-card">
+            <div class="section-head">
+              <div>
+                <h2>Employee Approval Requests</h2>
+                <p class="muted">Review and decide employee policy exception requests.</p>
+              </div>
+              <div class="btn-row" style="flex-wrap:wrap">
+                <div class="mode-pills" id="approvalFilterPills">
+                  <button type="button" class="mode-pill active" data-astatus="ALL">All</button>
+                  <button type="button" class="mode-pill" data-astatus="PENDING">Pending</button>
+                  <button type="button" class="mode-pill" data-astatus="APPROVED">Approved</button>
+                  <button type="button" class="mode-pill" data-astatus="REJECTED">Rejected</button>
+                </div>
+                <a class="btn-ghost" href="/admin/export/approvals.csv" download>Export CSV</a>
+                <button type="button" class="btn-ghost" id="refreshApprovalsBtn">Refresh</button>
+                <button type="button" class="btn-ghost" id="clearDecidedApprovalsBtn">Clear Decided</button>
+                <button type="button" class="mini-danger-btn" id="clearAllApprovalsBtn">Clear All</button>
+              </div>
+            </div>
+            <div id="approvalsListWrap">Loading approvals...</div>
+          </section>
+
+          <div class="admin-grid">
+            <section class="panel-card">
+              <div class="section-head">
+                <div>
+                  <h2>HR Escalations</h2>
+                  <p class="muted">Answer escalated questions once to publish to Tier 1 cache.</p>
+                </div>
+                <button type="button" class="mini-danger-btn" id="clearAllEscalationsBtn">Clear All</button>
+              </div>
+              <div id="escalationsListWrap">Loading escalations...</div>
+            </section>
+
+            <section class="panel-card">
+              <div class="section-head">
+                <div>
+                  <h2>Automated Escalation Workflows</h2>
+                  <p class="muted" id="n8nModeDesc">Webhook automations for approvals, updates, and escalations.</p>
+                </div>
+                <span class="cat-badge cat-direct" id="n8nStatusPill">Active</span>
+              </div>
+              <div id="n8nWorkflowsWrap">Loading workflows...</div>
+            </section>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 4: PUBLISHED COST & ANALYTICS + SEPARATE LIVE USAGE -->
+        <div class="subview" id="subview-analytics">
+            <section class="panel-card">
+              <div class="section-head">
+                <div>
+                  <h2>Published Evaluation &amp; Cost Savings</h2>
+                  <p class="muted">Metrics and charts loaded directly from <code>reports/published/heldout/</code>.</p>
+                </div>
+                <div class="btn-row" style="flex-wrap:wrap">
+                  <button type="button" class="btn-ghost" id="refreshAnalyticsBtn">Refresh</button>
+                </div>
+              </div>
+            <div class="kpi-strip kpi-strip-4" id="analyticsKpiStrip" style="margin-bottom:14px">
+              <div class="panel-card kpi-card"><div class="card-label">Live Turn Accuracy</div><div class="kpi-val" id="anKpiTurnAcc">not measured</div><div class="kpi-sub" id="anKpiTurnSub">Held-out benchmark</div></div>
+              <div class="panel-card kpi-card"><div class="card-label">Direct API Savings</div><div class="kpi-val pass-tag" id="anKpiDirectSav">not measured</div><div class="kpi-sub" id="anKpiDirectSub">vs. Baseline 120b</div></div>
+              <div class="panel-card kpi-card"><div class="card-label">All-In Savings (200k/mo)</div><div class="kpi-val pass-tag" id="anKpiAllInSav">not measured</div><div class="kpi-sub" id="anKpiAllInSub">Incl. fixed server</div></div>
+              <div class="panel-card kpi-card"><div class="card-label">Cost / Correct Conv</div><div class="kpi-val" id="anKpiCpc">not measured</div><div class="kpi-sub" id="anKpiCpcSub">All-in efficiency</div></div>
+            </div>
+            <div class="meta-strip" id="analyticsAssumptions"></div>
+          </section>
+
+          <section class="panel-card" id="analyticsChartsSection">
+            <div class="section-head">
+              <div>
+                <h2>Benchmark Visuals &amp; Cost Savings Curves</h2>
+                <p class="muted" id="analyticsChartsSubtitle">Generated dynamically from the published held-out run — zero hardcoded figures.</p>
+              </div>
+            </div>
+            <div class="analytics-charts-grid" id="analyticsChartsGrid"><p class="muted">Loading charts...</p></div>
+          </section>
+
+          <section class="panel-card">
+            <div class="section-head">
+              <div>
+                <h2>Held-Out Evaluation <span class="check-pill check-PASS" style="margin-left:6px">Held-Out</span></h2>
+                <p class="muted">Frozen-commit held-out run from <code>reports/published/heldout/</code>.</p>
+              </div>
+            </div>
+            <div id="heldoutRunsWrap"><p class="muted">Loading held-out runs...</p></div>
+          </section>
+
+          <section class="panel-card hidden" id="devRunsSection">
+            <div class="section-head">
+              <div>
+                <h2>Development Evaluations <span class="check-pill check-WARN" style="margin-left:6px">Development</span></h2>
+                <p class="muted">Saved baseline vs. live setup runs from <code>reports/published/development/</code>.</p>
+              </div>
+            </div>
+            <div id="devRunsWrap"><p class="muted">Loading development runs...</p></div>
+          </section>
+
+          <section class="panel-card">
+            <div class="section-head">
+              <div>
+                <h2>Live Production Usage</h2>
+                <p class="muted" id="liveUsageSourceNote">Persisted Neon sessions — anonymous totals only.</p>
+              </div>
+            </div>
+            <div class="kpi-strip kpi-strip-4" style="margin-bottom:14px">
+              <div class="panel-card kpi-card"><div class="card-label">Live Sessions</div><div class="kpi-val" id="liveKpiSessions">0</div><div class="kpi-sub">Persisted Chat Sessions</div></div>
+              <div class="panel-card kpi-card"><div class="card-label">Total Turns</div><div class="kpi-val" id="liveKpiTurns">0</div><div class="kpi-sub">Verified Non-Safety Turns</div></div>
+              <div class="panel-card kpi-card"><div class="card-label">Direct LLM API</div><div class="kpi-val" id="liveKpiDirect">₹0.00000</div><div class="kpi-sub" id="liveKpiTokens">0 / 0 tokens</div></div>
+              <div class="panel-card kpi-card"><div class="card-label">Reconciled All-In</div><div class="kpi-val" id="liveKpiAllIn">₹0.0000</div><div class="kpi-sub">Incl. Fixed Server &amp; Ingest</div></div>
+            </div>
+            <div class="table-scroll" id="liveChatTable"><p class="muted">No live chat turns recorded yet.</p></div>
+
+            <div class="admin-grid" style="margin-top:16px">
+              <div>
+                <div class="card-label" style="margin-bottom:8px">Unanswered Policy Topics (Anonymous, Redacted)</div>
+                <div class="table-scroll" id="unansweredTopicsTable"><p class="muted">No unanswered topics recorded yet.</p></div>
+              </div>
+              <div>
+                <div class="card-label" style="margin-bottom:8px">Anonymous Safety Support Counts (No Text Stored)</div>
+                <div id="safetyCountsBox"><p class="muted">Loading counts...</p></div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- SUB-TAB 7: USERS & NEON AUTH AUDIT LOG -->
+        <div class="subview" id="subview-users">
+          <div class="kpi-strip kpi-strip-4">
+            <div class="panel-card kpi-card"><div class="card-label">Registered Accounts</div><div class="kpi-val" id="usrKpiTotal">0</div><div class="kpi-sub" id="usrKpiBackend">Neon Auth Store</div></div>
+            <div class="panel-card kpi-card"><div class="card-label">Employees</div><div class="kpi-val accent-teal" id="usrKpiEmployees">0</div><div class="kpi-sub">Employee Portal Only</div></div>
+            <div class="panel-card kpi-card"><div class="card-label">Administrators</div><div class="kpi-val accent-gold" id="usrKpiAdmins">0</div><div class="kpi-sub">Admin Console Only</div></div>
+            <div class="panel-card kpi-card"><div class="card-label">RBAC Isolation</div><div class="kpi-val accent-teal">Strict</div><div class="kpi-sub">403 Cross-Role Enforced</div></div>
+          </div>
+
+          <div class="admin-grid">
+            <section class="panel-card">
+              <div class="section-head">
+                <div>
+                  <h2>Registered User Directory</h2>
+                  <p class="muted">Registered employee and administrator accounts.</p>
+                </div>
+                <button type="button" class="btn-ghost" id="refreshUsersBtn">Refresh</button>
+              </div>
+              <div class="table-scroll" id="usersDirectoryTable">Loading users...</div>
+            </section>
+
+            <section class="panel-card">
+              <div class="section-head">
+                <div>
+                  <h2>Recent Authentication Audit</h2>
+                  <p class="muted">Signups, logins, and blocked cross-portal attempts.</p>
+                </div>
+              </div>
+              <div class="table-scroll" id="loginAuditTable">Loading login activity...</div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- SOURCE CLAUSE HIGHLIGHTER MODAL -->
+  <div class="modal-backdrop hidden" id="clauseModal" role="dialog" aria-modal="true" aria-labelledby="clauseModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="modal-eyebrow" id="clauseModalMeta">Source Policy Clause</div>
+          <h3 id="clauseModalTitle">Clause</h3>
+        </div>
+        <button type="button" class="btn-ghost" id="closeClauseModalBtn">Close</button>
+      </div>
+      <div class="modal-body" id="clauseModalBody">Loading verbatim policy text...</div>
+    </div>
+  </div>
+
+  <!-- ON-DEMAND APPROVAL / EXCEPTION SUBMISSION MODAL -->
+  <div class="modal-backdrop hidden" id="approvalModal" role="dialog" aria-modal="true" aria-labelledby="approvalModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="modal-eyebrow">On-Demand Policy &amp; Exception Request</div>
+          <h3 id="approvalModalTitle">Raise Approval Request</h3>
+        </div>
+        <button type="button" class="btn-ghost" id="closeApprovalModalBtn">Close</button>
+      </div>
+      <form id="onDemandApprovalForm" class="upload-form" style="margin-top:4px">
+        <div class="form-row">
+          <label class="field">
+            <span>Request Type</span>
+            <select id="odReqType" required>
+              <option value="Over-Cap Expense Exception Approval">Over-Cap Expense Exception</option>
+              <option value="Long-Stay Hotel Approval">Extended Stay (&gt;10 Consecutive Nights)</option>
+              <option value="Cab / Conveyance Approval">Cab / Intercity Conveyance</option>
+              <option value="Client Entertainment Approval">Client Entertainment</option>
+              <option value="Over-Quota Leave Exception Approval">Extra / Over-Quota Leave Exception</option>
+              <option value="Medical / Earned Leave Approval">Medical / Earned Leave Approval</option>
+              <option value="Late Claim Exception Approval">Late Claim Submission Exception</option>
+              <option value="Policy Exception Approval">Other HR Policy Exception</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Approver</span>
+            <input type="text" id="odApprover" value="Department Head &amp; Finance Head" required />
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="field">
+            <span>Your Name</span>
+            <input type="text" id="odRequester" placeholder="e.g. Bhrugu" />
+          </label>
+          <label class="field">
+            <span>Related Policy Clause</span>
+            <input type="text" id="odClause" value="3.1" placeholder="e.g. 3.1 or L2.1" />
+          </label>
+        </div>
+        <label class="field">
+          <span>Request Summary (what are you requesting?)</span>
+          <input type="text" id="odSummary" placeholder="e.g. Mumbai client hotel at Rs 9,000/night for 2 nights (Rs 7,000 above L3 cap)" required />
+        </label>
+        <label class="field">
+          <span>Business Justification / Note</span>
+          <textarea id="odNote" class="code-editor" style="min-height:80px; font-family:var(--font)" placeholder="Explain why the exception or approval is needed (client urgency, peak dates, medical reason, etc.)"></textarea>
+        </label>
+        <button type="submit" class="btn-send full-width" id="odSubmitBtn">Submit Approval Request</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ACCESSIBLE CONFIRMATION DIALOG (replaces native confirm()) -->
+  <div class="modal-backdrop hidden" id="confirmModal" role="alertdialog" aria-modal="true" aria-labelledby="confirmModalTitle" aria-describedby="confirmModalDesc">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-head">
+        <div>
+          <div class="modal-eyebrow">Confirm Action</div>
+          <h3 id="confirmModalTitle">Confirm</h3>
+        </div>
+        <button type="button" class="btn-ghost" id="closeConfirmModalBtn" aria-label="Cancel">Close</button>
+      </div>
+      <p class="muted" id="confirmModalDesc" style="margin-bottom:18px; line-height:1.55"></p>
+      <div class="confirm-actions">
+        <button type="button" class="btn-ghost" id="confirmCancelBtn">Cancel</button>
+        <button type="button" class="mini-danger-btn" id="confirmProceedBtn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GLOBAL TOAST NOTIFICATIONS -->
+  <div class="toast-region" id="toastRegion" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

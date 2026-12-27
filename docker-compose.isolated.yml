@@ -1,0 +1,30 @@
+# Strictly isolated PostgreSQL 16 + pgvector instance for HeyHR.
+# Uses its own container, port (5439), database (`heyhr_isolated`), and volume
+# (`heyhr_isolated_pgdata`) so it NEVER collides or fuses with existing databases
+# (including the default `docker-compose.yml` postgres on port 5432).
+#
+# Start:
+#   docker compose -f docker-compose.isolated.yml up -d
+# Connect:
+#   NEON_DATABASE_URL=postgresql://heyhr_iso:heyhr_iso_pass@localhost:5439/heyhr_isolated
+
+services:
+  heyhr-isolated-postgres:
+    image: pgvector/pgvector:pg16
+    container_name: heyhr_isolated_postgres
+    environment:
+      POSTGRES_USER: ${HEYHR_ISO_DB_USER:-heyhr_iso}
+      POSTGRES_PASSWORD: ${HEYHR_ISO_DB_PASSWORD:-heyhr_iso_pass}
+      POSTGRES_DB: ${HEYHR_ISO_DB_NAME:-heyhr_isolated}
+    ports:
+      - "${HEYHR_ISO_DB_PORT:-5439}:5432"
+    volumes:
+      - heyhr_isolated_pgdata:/var/lib/postgresql/data
+      - ./infra/isolated-db:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${HEYHR_ISO_DB_USER:-heyhr_iso} -d ${HEYHR_ISO_DB_NAME:-heyhr_isolated}"]
+      interval: 5s
+      retries: 20
+
+volumes:
+  heyhr_isolated_pgdata: {}

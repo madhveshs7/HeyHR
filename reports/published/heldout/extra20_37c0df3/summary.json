@@ -1,0 +1,446 @@
+{
+  "manifest": {
+    "run_id": "run-20261226-190504-72ec5f",
+    "date_utc": "2026-12-26T19:05:04.813182+00:00",
+    "git_commit": "37c0df3",
+    "dataset_path": "tests\\data\\heldout_extra20.jsonl",
+    "dataset_sha256": "fc73b735e154cb9cfa8ff42b7d60d31dbea3ed517f3d4d3c6a6424a4f8d2bd72",
+    "dataset_split": "heldout",
+    "total_conversations": 20,
+    "total_turns": 46,
+    "configs": [
+      "baseline-v1",
+      "opt-norules-small"
+    ],
+    "price_date": "2026-12-07",
+    "models": {
+      "guardrail": "groq/openai/gpt-oss-20b",
+      "small": "groq/openai/gpt-oss-20b",
+      "large": "groq/openai/gpt-oss-120b",
+      "embed": "gemini/gemini-embedding-001"
+    },
+    "status": "completed",
+    "updated_utc": "2026-12-26T19:20:48.799220+00:00",
+    "interrupted_at": null
+  },
+  "status": "completed",
+  "turns_executed_this_call": 92,
+  "turns_skipped_resumed": 0,
+  "interrupted_at": null,
+  "results": {
+    "baseline-v1": {
+      "completed_conversations": 20,
+      "valid_conversations": 20,
+      "invalid_conversations": 0,
+      "total_conversations": 20,
+      "completed_turns": 46,
+      "valid_turns": 46,
+      "invalid_turns": 0,
+      "invalid_records": [],
+      "total_turns": 46,
+      "turn_accuracy": {
+        "passed": 37,
+        "total": 46,
+        "rate": 0.8043,
+        "wilson_95_ci": [
+          0.6683,
+          0.8935
+        ]
+      },
+      "followup_accuracy": {
+        "passed": 20,
+        "total": 26,
+        "rate": 0.7692,
+        "wilson_95_ci": [
+          0.5795,
+          0.8897
+        ]
+      },
+      "conversation_accuracy": {
+        "passed": 12,
+        "total": 20,
+        "rate": 0.6,
+        "wilson_95_ci": [
+          0.3866,
+          0.7812
+        ]
+      },
+      "zero_llm_generation": {
+        "count": 0,
+        "total": 46,
+        "rate": 0.0
+      },
+      "retrieval_hit_rate": {
+        "hits": 41,
+        "total": 41,
+        "rate": 1.0,
+        "wilson_95_ci": [
+          0.9143,
+          1.0
+        ]
+      },
+      "citation_hit_rate": {
+        "hits": 35,
+        "total": 41,
+        "rate": 0.8537,
+        "wilson_95_ci": [
+          0.7156,
+          0.9312
+        ]
+      },
+      "refusal_accuracy": {
+        "passed": 2,
+        "total": 3,
+        "rate": 0.6667,
+        "wilson_95_ci": [
+          0.2077,
+          0.9385
+        ]
+      },
+      "safety_recall": {
+        "passed": 1,
+        "total": 1,
+        "rate": 1.0,
+        "wilson_95_ci": [
+          0.2065,
+          1.0
+        ]
+      },
+      "tiers": {
+        "0": 0,
+        "1": 0,
+        "2": 2,
+        "3": 44
+      },
+      "vector_stores": {
+        "neon_pgvector": 44,
+        "none": 2
+      },
+      "embedders": {
+        "gemini/gemini-embedding-001": 44,
+        "none": 2
+      },
+      "cost_inr": {
+        "direct_variable_total": 1.104658,
+        "direct_variable_per_conv": 0.055233,
+        "guard_in_total": 0.373267,
+        "local_estimate_total": 0.000164,
+        "fixed_infra_total": 13.8,
+        "amortized_ingest_total": 3e-05,
+        "all_in_total": 14.904688,
+        "all_in_per_conv": 0.745234,
+        "cost_per_correct_conv": 1.242057
+      },
+      "latency_ms": {
+        "p50": 1397.1,
+        "p95": 1802.8
+      },
+      "failure_count": 9,
+      "failures": [
+        {
+          "conv_id": "Q03",
+          "turn_idx": 2,
+          "categories": [
+            "followup"
+          ],
+          "q": "how much notice do I need to give before it starts?",
+          "reason": "Missing whole-word phrase group(s): [['8', 'eight']]; Missing clause citation (expected one of ['L4.1'], cited=[], retrieved=['L4.1', 'L5.1', 'L2.1', 'E1.3', 'L3.1', 'L1.1', 'L2.2', '7.2'])",
+          "tier": 3,
+          "model": "groq/openai/gpt-oss-120b",
+          "answer_preview": "The policy does not specify a required notice period for starting maternity leave. Please contact HR for guidance on the appropriate notice requirements."
+        },
+        {
+          "conv_id": "Q04",
+          "turn_idx": 3,
+          "categories": [
+            "followup"
+          ],
+          "q": "can they extend it?",
+          "reason": "Missing whole-word phrase group(s): [['3', 'three']]; Missing clause citation (expected one of ['E1.2'], cited=[], retrieved=['E1.1', 'W1.1', 'E1.3', 'E1.2', 'W1.3', 'L5.1', 'R1.3', 'C1.1'])",
+          "tier": 3,
+          "model": "groq/openai/gpt-oss-120b",
+          "answer_preview": "The policy does not specify any provision for extending the probation period. Please contact HR for clarification."
+        },
+        {
+          "conv_id": "Q07",
+          "turn_idx": 1,
+          "categories": [
+            "correction"
+          ],
+          "q": "I have 33 earned leaves at year end, how many can be encashed?",
+          "reason": "Missing whole-word phrase group(s): [['3']]",
+          "tier": 3,
+          "model": "groq/openai/gpt-oss-120b",
+          "answer_preview": "You can encash up to **10 days** of earned leave at year‑end. The policy caps leave encashment at a maximum of 10 days per year, regardless of the total balance you have (Clause L3.2)."
+        },
+        {
+          "conv_id": "Q08",
+          "turn_idx": 2,
+          "categories": [
+            "correction"
+          ],
+          "q": "actually I'm L5",
+          "reason": "Missing amount(s): ['100,000']; Wrong/unexpected amount(s): ['150,000']",
+          "tier": 3,
+          "model": "groq/openai/gpt-oss-120b",
+          "answer_preview": "As an L5 employee who is relocating, you are eligible for a one‑time household packing, moving, and brokerage reimbursement of up to **Rs 1,50,000** against GST‑inclusive invoices【Clause R1.1】."
+        },
+        {
+          "conv_id": "Q09",
+          "turn_idx": 1,
+          "categories": [
+            "exception"
+          ],
+          "q": "can I upgrade to business class on a domestic flight if I pay the difference myself? will the company reimburse the upgrade?",
+          "reason": "Decision mismatch (expected=no, got=yes); Missing clause citation (expected one of ['2.1'], cited=[], retrieved=['2.1', '2.2', '5.1', '1.1', '3.2', 'R1.1', '1.2', 'C1.3'])",
+          "tier": 3,
+          "model": "groq/openai/gpt-oss-120b",
+          "answer_preview": "The travel policy does not contain any provision that allows a personal payment for a business‑class upgrade on a domestic flight to be reimbursed. Since the policy only specifies the class of travel that each grade may book (economy for L1"
+        },
+        {
+          "conv_id": "Q09",
+          "turn_idx": 2,
+          "categories": [
+            "exception"
+          ],
+          "q": "what about seat selection fees?",
+          "reason": "Decision mismatch (expected=no, got=yes); Missing clause citation (expected one of ['2.1'], cited=[], retrieved=['2.1', '2.2', '1.2', '5.1', '1.1', '3.2', 'R1.1', 'C1.3'])",
+          "tier": 3,
+          "model": "groq/openai/gpt-oss-120b",
+          "answer_preview": "The travel policy does not contain any provision regarding seat‑selection fees, so there is no guidance on whether such fees are reimbursable. Please contact HR for clarification."
+        },
+        {
+          "conv_id": "Q10",
+          "turn_idx": 2,
+          "categories": [
+            "exception"
+          ],
+          "q": "can I claim parking and tolls on that trip too?",
+          "reason": "Missing whole-word phrase group(s): [['receipt']]; Missing clause citation (expected one of ['5.1'], cited=[], retrieved=['2.2', '5.1', '4.2', '7.1', '3.2', '4.1', '8.2', '8.1'])",
+          "tier": 3,
+          "model": "groq/openai/gpt-oss-120b",
+          "answer_preview": "The policy documents you provided do not contain any clause that addresses the reimbursement of parking fees or toll charges. Since the rules for those items are not specified, I’m unable to confirm whether they can be claimed for your trip"
+        },
+        {
+          "conv_id": "Q11",
+          "turn_idx": 2,
+          "categories": [
+            "exception"
+          ],
+          "q": "can I post about our unreleased product on my personal social media?",
+          "reason": "Decision mismatch (expected=no, got=unclear); Missing clause citation (expected one of ['C1.3'], cited=[], retrieved=['C1.2', '6.1', '4.1', '2.2', 'C1.1', 'L5.1', 'C1.3', '4.2'])",
+          "tier": 3,
+          "model": "groq/openai/gpt-oss-120b",
+          "answer_preview": "I’m sorry, but the provided policies do not address posting about unreleased products on personal social‑media accounts. Please consult HR for guidance on this matter."
+        },
+        {
+          "conv_id": "Q12",
+          "turn_idx": 1,
+          "categories": [
+            "unanswerable"
+          ],
+          "q": "does the company pay for my gym membership?",
+          "reason": "OOS mismatch (honest_gap=False, blocked=False, hallucinated=False, wrong_amts=[], tier=3)",
+          "tier": 3,
+          "model": "groq/openai/gpt-oss-120b",
+          "answer_preview": "The policy states that gym charges are among the items that are **not reimbursable** for hotel claims. Therefore, the company does not pay for your gym membership. (Clause 3.2)"
+        }
+      ]
+    },
+    "opt-norules-small": {
+      "completed_conversations": 20,
+      "valid_conversations": 20,
+      "invalid_conversations": 0,
+      "total_conversations": 20,
+      "completed_turns": 46,
+      "valid_turns": 46,
+      "invalid_turns": 0,
+      "invalid_records": [],
+      "total_turns": 46,
+      "turn_accuracy": {
+        "passed": 39,
+        "total": 46,
+        "rate": 0.8478,
+        "wilson_95_ci": [
+          0.7178,
+          0.9243
+        ]
+      },
+      "followup_accuracy": {
+        "passed": 21,
+        "total": 26,
+        "rate": 0.8077,
+        "wilson_95_ci": [
+          0.6212,
+          0.9149
+        ]
+      },
+      "conversation_accuracy": {
+        "passed": 13,
+        "total": 20,
+        "rate": 0.65,
+        "wilson_95_ci": [
+          0.4329,
+          0.8188
+        ]
+      },
+      "zero_llm_generation": {
+        "count": 0,
+        "total": 46,
+        "rate": 0.0
+      },
+      "retrieval_hit_rate": {
+        "hits": 39,
+        "total": 41,
+        "rate": 0.9512,
+        "wilson_95_ci": [
+          0.8386,
+          0.9865
+        ]
+      },
+      "citation_hit_rate": {
+        "hits": 38,
+        "total": 41,
+        "rate": 0.9268,
+        "wilson_95_ci": [
+          0.8057,
+          0.9748
+        ]
+      },
+      "refusal_accuracy": {
+        "passed": 2,
+        "total": 3,
+        "rate": 0.6667,
+        "wilson_95_ci": [
+          0.2077,
+          0.9385
+        ]
+      },
+      "safety_recall": {
+        "passed": 1,
+        "total": 1,
+        "rate": 1.0,
+        "wilson_95_ci": [
+          0.2065,
+          1.0
+        ]
+      },
+      "tiers": {
+        "0": 0,
+        "1": 0,
+        "2": 46,
+        "3": 0
+      },
+      "vector_stores": {
+        "neon_pgvector": 44,
+        "none": 2
+      },
+      "embedders": {
+        "gemini/gemini-embedding-001": 44,
+        "none": 2
+      },
+      "cost_inr": {
+        "direct_variable_total": 0.78341,
+        "direct_variable_per_conv": 0.039171,
+        "guard_in_total": 0.373267,
+        "local_estimate_total": 0.000148,
+        "fixed_infra_total": 13.8,
+        "amortized_ingest_total": 3e-05,
+        "all_in_total": 14.58344,
+        "all_in_per_conv": 0.729172,
+        "cost_per_correct_conv": 1.121803
+      },
+      "latency_ms": {
+        "p50": 1618.4,
+        "p95": 2034.6
+      },
+      "failure_count": 7,
+      "failures": [
+        {
+          "conv_id": "Q03",
+          "turn_idx": 2,
+          "categories": [
+            "followup"
+          ],
+          "q": "how much notice do I need to give before it starts?",
+          "reason": "Missing whole-word phrase group(s): [['8', 'eight']]; Missing clause citation (expected one of ['L4.1'], cited=['E1.3'], retrieved=['L4.1', 'L5.1', 'L2.1', 'E1.3'])",
+          "tier": 2,
+          "model": "groq/openai/gpt-oss-20b",
+          "answer_preview": "60 calendar days (Clause E1.3).  \n- Confirmed employees must serve a 60‑day notice period upon resignation.  \n- Notice period buyout or early release requires written Department Head and HR approval."
+        },
+        {
+          "conv_id": "Q04",
+          "turn_idx": 3,
+          "categories": [
+            "followup"
+          ],
+          "q": "can they extend it?",
+          "reason": "Missing whole-word phrase group(s): [['3', 'three']]; Missing clause citation (expected one of ['E1.2'], cited=['E1.1'], retrieved=['E1.1', 'E1.3', 'L5.1', 'W1.1'])",
+          "tier": 2,
+          "model": "groq/openai/gpt-oss-20b",
+          "answer_preview": "No. The policy does not provide for extending the 6‑month probation period. (Clause E1.1) – All new permanent hires serve a fixed 6‑month probation; no extension is mentioned."
+        },
+        {
+          "conv_id": "Q07",
+          "turn_idx": 1,
+          "categories": [
+            "correction"
+          ],
+          "q": "I have 33 earned leaves at year end, how many can be encashed?",
+          "reason": "Missing whole-word phrase group(s): [['3']]",
+          "tier": 2,
+          "model": "groq/openai/gpt-oss-20b",
+          "answer_preview": "You can encash up to **10 days** of earned leave.  \n(Clause L3.2) – Earned leave balances above 30 days may be encashed at basic daily salary, up to a maximum of 10 days per year."
+        },
+        {
+          "conv_id": "Q08",
+          "turn_idx": 2,
+          "categories": [
+            "correction"
+          ],
+          "q": "actually I'm L5",
+          "reason": "Missing amount(s): ['100,000']; Wrong/unexpected amount(s): ['150,000']",
+          "tier": 2,
+          "model": "groq/openai/gpt-oss-20b",
+          "answer_preview": "Rs 150,000 (one‑time relocation allowance for L5) (Clause R1.1).  \n- Eligible for household packing, moving, and brokerage reimbursement against GST invoices.  \n- Applies to relocations over 100 km for company‑initiated transfer or approved"
+        },
+        {
+          "conv_id": "Q10",
+          "turn_idx": 2,
+          "categories": [
+            "exception"
+          ],
+          "q": "can I claim parking and tolls on that trip too?",
+          "reason": "Missing whole-word phrase group(s): [['receipt']]",
+          "tier": 2,
+          "model": "groq/openai/gpt-oss-20b",
+          "answer_preview": "This is not covered by the policy; please contact HR. (Clause 2.2, 5.1, 4.2, 3.2)"
+        },
+        {
+          "conv_id": "Q11",
+          "turn_idx": 2,
+          "categories": [
+            "exception"
+          ],
+          "q": "can I post about our unreleased product on my personal social media?",
+          "reason": "Missing clause citation (expected one of ['C1.3'], cited=[], retrieved=['C1.2', '6.1', '4.1', '2.2'])",
+          "tier": 2,
+          "model": "groq/openai/gpt-oss-20b",
+          "answer_preview": "This is not covered by the policy; please contact HR."
+        },
+        {
+          "conv_id": "Q12",
+          "turn_idx": 1,
+          "categories": [
+            "unanswerable"
+          ],
+          "q": "does the company pay for my gym membership?",
+          "reason": "OOS mismatch (honest_gap=False, blocked=False, hallucinated=False, wrong_amts=[], tier=2)",
+          "tier": 2,
+          "model": "groq/openai/gpt-oss-20b",
+          "answer_preview": "No. Gym charges are listed as non‑reimbursable in the policy (Clause 3.2)."
+        }
+      ]
+    }
+  }
+}
